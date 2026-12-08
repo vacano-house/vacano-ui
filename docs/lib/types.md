@@ -11,7 +11,7 @@ Shared TypeScript types used across the library.
 - Use `VacanoComponentSize` for the standard compact/default size variants.
 - Use `VacanoInteractiveElementState` for state-based style definitions.
 - Use `VacanoValueItem` for option lists in [Select](/components/select), [RadioGroup](/components/radio-group), [CheckboxGroup](/components/checkbox-group), and similar components.
-- Use `KeyboardEventKey` with [useKeyBinding](/lib/use-key-binding) and [getKeySymbols](/lib/keyboard).
+- Use `KeyboardEventKey` (as `HotkeyKeys`) with the `hotkey` prop, [useHotkey](/lib/hotkeys#usehotkey) and [Hotkey](/components/hotkey).
 - Use `OperatingSystem` and `Browser` with [platform detection](/lib/platform).
 
 ## Import
@@ -120,7 +120,7 @@ type VacanoValueItem = {
 
 ## KeyboardEventKey
 
-Union type of all supported keyboard key values. Based on [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values). Used by [useKeyBinding](/lib/use-key-binding) and [getKeySymbols](/lib/keyboard).
+Union type of all supported keyboard key values. Based on [KeyboardEvent.key](https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values). Includes the virtual `'Mod'` key: ⌘ (`Meta`) on macOS / iOS, `Control` elsewhere. Used by [Hotkeys](/lib/hotkeys) and [Hotkey](/components/hotkey).
 
 ```tsx
 type KeyboardEventKey =
@@ -213,5 +213,4 @@ type Browser = 'chrome' | 'firefox' | 'safari' | 'edge' | 'opera' | 'unknown'
 ## Related
 
 - [Platform](/lib/platform) - Functions returning `OperatingSystem` and `Browser`
-- [useKeyBinding](/lib/use-key-binding) - Hook using `KeyboardEventKey`
-- [Keyboard](/lib/keyboard) - Key symbol resolution using `KeyboardEventKey`
+- [Hotkeys](/lib/hotkeys) - `useHotkey`, `HotkeysProvider`, `formatHotkey` using `KeyboardEventKey`

@@ -39,7 +39,7 @@ The GlobalStyle component applies:
 - CSS reset (box-sizing, margin, padding)
 - System font stack (GitHub-style)
 - Base text styles
-- Focus visible styles
+- Focus visible styles: a 2px steel-blue (`COLORS['steel-blue']`) outline with a 2px offset on `:focus-visible`, the same ring the kit's own controls use
 
 ## With Emotion
 

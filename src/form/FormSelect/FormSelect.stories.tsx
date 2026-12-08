@@ -6,7 +6,7 @@ import * as yup from 'yup'
 import { FormSelect } from './FormSelect'
 import { FormInput } from '../FormInput'
 import { Button, FieldRow } from '../../components'
-import { validation } from '../../lib'
+import { validation } from '../../validation'
 
 const countryOptions = [
   { value: 'us', label: 'United States' },

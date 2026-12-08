@@ -136,6 +136,7 @@ export const OtpCode = ({
             onFocus={(e) => e.target.select()}
             $size={size}
             $variant={variant}
+            $disabled={Boolean(disabled)}
             className={css('input', classnames?.input)}
           />
         ))}

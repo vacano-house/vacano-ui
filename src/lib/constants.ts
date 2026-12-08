@@ -101,33 +101,34 @@ export const KEYFRAMES = {
 
 export const KEY_SYMBOLS: Partial<Record<KeyboardEventKey, { mac: string; other: string }>> = {
   // Modifiers
+  Mod: { mac: '⌘', other: 'Ctrl' },
   Meta: { mac: '⌘', other: 'Win' },
   Control: { mac: '⌃', other: 'Ctrl' },
   Alt: { mac: '⌥', other: 'Alt' },
-  Shift: { mac: '⇧', other: '⇧' },
+  Shift: { mac: '⇧', other: 'Shift' },
 
   // Navigation
   ArrowUp: { mac: '↑', other: '↑' },
   ArrowDown: { mac: '↓', other: '↓' },
   ArrowLeft: { mac: '←', other: '←' },
   ArrowRight: { mac: '→', other: '→' },
-  Home: { mac: '↖', other: '↖' },
-  End: { mac: '↘', other: '↘' },
-  PageUp: { mac: '⇞', other: '⇞' },
-  PageDown: { mac: '⇟', other: '⇟' },
+  Home: { mac: '↖', other: 'Home' },
+  End: { mac: '↘', other: 'End' },
+  PageUp: { mac: '⇞', other: 'PgUp' },
+  PageDown: { mac: '⇟', other: 'PgDn' },
 
   // Whitespace & Enter
-  ' ': { mac: '␣', other: '␣' },
-  Enter: { mac: 'Enter', other: 'Enter' },
-  Tab: { mac: '⇥', other: '⇥' },
+  ' ': { mac: 'Space', other: 'Space' },
+  Enter: { mac: '↵', other: 'Enter' },
+  Tab: { mac: '⇥', other: 'Tab' },
 
   // Editing
-  Backspace: { mac: '⌫', other: '⌫' },
-  Delete: { mac: '⌦', other: '⌦' },
+  Backspace: { mac: '⌫', other: 'Backspace' },
+  Delete: { mac: '⌦', other: 'Del' },
   Escape: { mac: 'Esc', other: 'Esc' },
   Insert: { mac: 'Ins', other: 'Ins' },
 
   // System
-  CapsLock: { mac: '⇪', other: '⇪' },
-  NumLock: { mac: '⇭', other: '⇭' },
+  CapsLock: { mac: '⇪', other: 'Caps' },
+  NumLock: { mac: '⇭', other: 'NumLk' },
 }

@@ -57,19 +57,30 @@ import { Button } from '@vacano/ui'
 ## With Icon
 
 ```tsx
-import { IconPlus } from '@vacano/ui/icons'
+import { Plus } from '@vacano/ui/icons'
 
-<Button icon={<IconPlus size={16} />}>Add Item</Button>
+<Button icon={<Plus size={16} />}>Add Item</Button>
 ```
 
-## Keyboard Bindings
+## Hotkey
 
-Display and respond to keyboard shortcuts:
+`hotkey` clicks the button when the combination is pressed (the button flashes its pressed state) and sets `aria-keyshortcuts`. `Mod` is ⌘ on macOS and Ctrl on Windows / Linux.
 
 ```tsx
-<Button keyBindings={['Meta', 'S']}>Save</Button>
-<Button keyBindings={['Meta', 'Enter']}>Submit</Button>
+<Button hotkey={['Mod', 'S']} onClick={save}>Save</Button>
+<Button variant="system" hotkey={['Mod', 'Enter']} type="submit">Submit</Button>
+<Button variant="transparent" hotkey={['Escape']} onClick={close}>Cancel</Button>
+<Button variant="danger" icon={<Trash2 />} aria-label="Delete" hotkey={['Mod', 'Backspace']} />
 ```
+
+The hint lives inside the button. Its space is always reserved, so the button never changes width: at rest the label is centred, on hover or keyboard focus the label slides aside and the keys fade in. With `HotkeysProvider hints="always"` the keys are always visible, with `hints="never"` they are not rendered.
+
+- While `disabled` or `loading` the hotkey does not fire and the hint stays hidden (space kept, no width jump).
+- Single-key hotkeys (`['C']`, `['Enter']`) do not fire while the user types in a text field; combos with ⌘ / Ctrl / Alt and `Escape` do.
+- Inside a `Modal` / `Drawer` the button's hotkey belongs to that overlay's layer and page hotkeys are suspended.
+- The cheat-sheet description defaults to the label (or `aria-label`); override with `hotkeyOptions={{ description, group }}`.
+
+See [Hotkeys](/lib/hotkeys) for the global switch and matching rules.
 
 ## Loading State
 
@@ -89,6 +100,10 @@ Display and respond to keyboard shortcuts:
 <Button type="link">Link Style</Button>
 ```
 
+## Focus
+
+Buttons show a 2px steel-blue ring with a 2px offset on keyboard focus (`:focus-visible`). Mouse clicks do not show the ring.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -98,7 +113,8 @@ Display and respond to keyboard shortcuts:
 | `size` | `'compact' \| 'default'` | `'default'` | Button size |
 | `type` | `'button' \| 'submit' \| 'reset' \| 'link'` | `'button'` | Button type |
 | `icon` | `ReactNode` | - | Icon element |
-| `keyBindings` | `KeyboardEventKey[]` | `[]` | Keyboard shortcut keys |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that clicks the button, e.g. `['Mod', 'S']`. Inactive while `disabled` or `loading` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing |
 | `loading` | `boolean` | `false` | Show loading spinner |
 | `disabled` | `boolean` | `false` | Disable button |
 | `fullWidth` | `boolean` | `false` | Full width button |
@@ -115,9 +131,9 @@ All standard HTML button attributes are also supported.
 |-----|-------------|
 | `label` | Label text element |
 | `icon` | Icon container |
-| `binding` | Keyboard binding display |
 
 ## Related
 
-- [KeysBindings](/components/keys-bindings) - Keyboard shortcut display
+- [Hotkeys](/lib/hotkeys) - Hotkey system, global on/off
+- [Hotkey](/components/hotkey) - Display a key combination
 - [Spinner](/components/spinner) - Loading indicator used in Button's loading state

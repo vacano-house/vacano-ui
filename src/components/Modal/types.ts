@@ -13,4 +13,11 @@ export type ModalProps = VacanoComponentProps<HTMLDivElement, ModalClassNames> &
     animated?: boolean
     children?: ReactNode
     width?: string
+    /**
+     * Called when the user asks to close the modal. With `closeOnEscape` (default) the
+     * Escape key calls it.
+     */
+    onClose?: () => void
+    /** Close on Escape when `onClose` is set. Default `true` */
+    closeOnEscape?: boolean
   }

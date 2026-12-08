@@ -6,6 +6,7 @@ export const TOGGLE_VARIANT_PROPS: Record<
   {
     track: {
       background: string
+      backgroundHover: string
       backgroundChecked: string
       border: string
       borderChecked: string
@@ -20,6 +21,7 @@ export const TOGGLE_VARIANT_PROPS: Record<
   normal: {
     track: {
       background: alpha(COLORS['iron-grey'], 20),
+      backgroundHover: alpha(COLORS['iron-grey'], 30),
       backgroundChecked: COLORS['black'],
       border: alpha(COLORS['iron-grey'], 30),
       borderChecked: COLORS['black'],
@@ -33,6 +35,7 @@ export const TOGGLE_VARIANT_PROPS: Record<
   error: {
     track: {
       background: alpha(COLORS['red'], 15),
+      backgroundHover: alpha(COLORS['red'], 25),
       backgroundChecked: COLORS['red'],
       border: COLORS['red'],
       borderChecked: COLORS['red'],

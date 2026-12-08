@@ -62,6 +62,22 @@ Used for "select all" scenarios where some items are selected:
 <Checkbox disabled checked={false} onChange={() => {}} label="Disabled unchecked" />
 ```
 
+## Hotkey
+
+`hotkey` toggles the checkbox (fires `onChange` like a click). The hint appears after the label on hover and on keyboard focus. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Checkbox label="Urgent" checked={urgent} onChange={(e) => setUrgent(e.target.checked)} hotkey={['U']} />
+```
+
+## States
+
+| State | Appearance |
+|---|---|
+| Hover | Unchecked box border darkens |
+| Keyboard focus | 2px steel-blue ring with a 2px offset around the box (red for `variant="error"`), shown only for keyboard navigation (`:focus-visible`) |
+| Disabled | Reduced opacity, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -71,6 +87,8 @@ Used for "select all" scenarios where some items are selected:
 | `label` | `ReactNode` | - | Label content (text or any renderable node) |
 | `indeterminate` | `boolean` | `false` | Indeterminate state |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that toggles the checkbox. Inactive while `disabled` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable checkbox |
 | `className` | `string` | - | CSS class name for the root element |
 | `classnames` | `CheckboxClassNames` | - | Custom class names for inner elements |

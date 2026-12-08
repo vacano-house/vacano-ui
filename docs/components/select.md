@@ -98,6 +98,28 @@ For use inside containers with `overflow: hidden`:
 />
 ```
 
+## Hotkey
+
+`hotkey` focuses the select and opens its options. Single-key hotkeys such as `['S']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Select label="Status" options={options} value={value} onChange={setValue} hotkey={['S']} />
+```
+
+The hint sits before the chevron on hover. The open dropdown is a [hotkey layer](/lib/hotkeys#layers): Escape closes it without triggering page shortcuts. The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo on keyboard focus and while the dropdown is open |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -108,6 +130,8 @@ For use inside containers with `overflow: hidden`:
 | `label` | `string` | - | Label text |
 | `placeholder` | `string` | `'Select...'` | Placeholder text |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that focuses the select and opens its options, e.g. `['S']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Open {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `size` | `'compact' \| 'default'` | `'default'` | Select size |
 | `disabled` | `boolean` | `false` | Disable select |
 | `fullWidth` | `boolean` | `false` | Full width |
@@ -139,6 +163,7 @@ type SelectOption = {
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [MultiSelect](/components/multi-select) - Multiple option selection
 - [Autocomplete](/components/autocomplete) - Search with async suggestions
 - [Dropdown](/components/dropdown) - Custom dropdown menus

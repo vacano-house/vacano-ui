@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 
 import { StyledContainer, StyledContent, StyledPortalContent, StyledTrigger } from './styled'
 import { DropdownPosition, DropdownProps } from './types'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyLayer, newClassNameGetter } from '../../lib'
 
 const css = newClassNameGetter('dropdown')
 
@@ -128,12 +128,6 @@ export const Dropdown = ({
       }
     }
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        handleClose()
-      }
-    }
-
     const handleScroll = () => {
       if (open && portalRenderNode) {
         updatePosition()
@@ -148,7 +142,6 @@ export const Dropdown = ({
 
     if (open) {
       document.addEventListener('mousedown', handleClickOutside)
-      document.addEventListener('keydown', handleEscape)
 
       if (portalRenderNode) {
         window.addEventListener('scroll', handleScroll, true)
@@ -158,7 +151,6 @@ export const Dropdown = ({
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
-      document.removeEventListener('keydown', handleEscape)
       window.removeEventListener('scroll', handleScroll, true)
       window.removeEventListener('resize', handleResize)
     }
@@ -200,7 +192,9 @@ export const Dropdown = ({
       >
         {cloneElement(trigger)}
       </StyledTrigger>
-      {content}
+      <HotkeyLayer active={open} onEscape={handleClose}>
+        {content}
+      </HotkeyLayer>
     </StyledContainer>
   )
 }

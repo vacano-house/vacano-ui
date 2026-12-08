@@ -1,5 +1,7 @@
 import { css, Global } from '@emotion/react'
 
+import { COLORS } from '../lib'
+
 const globalStyles = css`
   *,
   *::before,
@@ -95,7 +97,7 @@ const globalStyles = css`
 
   /* Focus visible for accessibility */
   :focus-visible {
-    outline: 2px solid rgba(0, 122, 255, 0.5);
+    outline: 2px solid ${COLORS['steel-blue']};
     outline-offset: 2px;
   }
 

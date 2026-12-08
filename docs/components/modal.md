@@ -59,6 +59,17 @@ const [open, setOpen] = useState(false)
 </Modal>
 ```
 
+## Hotkeys
+
+While open, the modal is a [hotkey layer](/lib/hotkeys#layers): hotkeys of the page underneath are suspended and only hotkeys of components inside it fire. Pass `onClose` to close it with Escape (`closeOnEscape={false}` turns that off).
+
+```tsx
+<Modal open={open} onClose={() => setOpen(false)}>
+  <ToggleCard label="Compact mode" checked={compact} onChange={toggleCompact} hotkey={['M']} />
+  <Button hotkey={['Mod', 'Enter']} onClick={apply}>Apply</Button>
+</Modal>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -66,6 +77,8 @@ const [open, setOpen] = useState(false)
 | `open` | `boolean` | **required** | Controls whether the modal is visible |
 | `children` | `ReactNode` | - | Modal content |
 | `width` | `string` | `'500px'` | Custom width of the modal content container |
+| `onClose` | `() => void` | - | Called when the user asks to close. With `closeOnEscape` the Escape key calls it |
+| `closeOnEscape` | `boolean` | `true` | Close on Escape when `onClose` is set |
 | `animated` | `boolean` | `false` | Enable fade-in animation for overlay and content |
 | `className` | `string` | - | CSS class name applied to the content container |
 | `classnames` | `ModalClassNames` | - | Custom class names for sub-elements |

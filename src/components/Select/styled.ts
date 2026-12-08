@@ -1,9 +1,10 @@
 import styled from '@emotion/styled'
 
-import { getSelectSizeProps, getSelectVariantProps } from './helpers'
+import { getSelectSizeProps } from './helpers'
 import { SelectVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { DROPDOWN_ITEM, DROPDOWN_SURFACE, fieldBoxStyles, getFieldTokens } from '../shared/field'
 import { alpha, COLORS, VacanoComponentSize, Z_INDEX } from '../../lib'
 
 export const StyledContainer = styled.div<{ $fullWidth: boolean }>`
@@ -27,6 +28,7 @@ export const StyledTrigger = styled.button<{
   $variant: SelectVariant
   $disabled: boolean
   $hasValue: boolean
+  $open: boolean
 }>`
   display: flex;
   align-items: center;
@@ -41,22 +43,21 @@ export const StyledTrigger = styled.button<{
   height: ${(props) => getSelectSizeProps(props.$size).height};
   padding: ${(props) => getSelectSizeProps(props.$size).padding};
   border-radius: ${(props) => getSelectSizeProps(props.$size).radius};
+  color: ${(props) => {
+    const tokens = getFieldTokens(props.$variant)
+    if (!props.$hasValue) {
+      return tokens.placeholder[props.$disabled ? 'disabled' : 'static']
+    }
+    return tokens.color[props.$disabled ? 'disabled' : 'static']
+  }};
 
-  color: ${(props) =>
-    props.$hasValue
-      ? props.$disabled
-        ? getSelectVariantProps(props.$variant).color.disabled
-        : getSelectVariantProps(props.$variant).color.static
-      : getSelectVariantProps(props.$variant).placeholder};
-  border: 1px solid
-    ${(props) =>
-      props.$disabled
-        ? getSelectVariantProps(props.$variant).border.disabled
-        : getSelectVariantProps(props.$variant).border.static};
-  background-color: ${(props) =>
-    props.$disabled
-      ? getSelectVariantProps(props.$variant).background.disabled
-      : getSelectVariantProps(props.$variant).background.static};
+  ${(props) =>
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus-visible',
+      active: props.$open,
+    })}
 `
 
 export const StyledTriggerText = styled.span`
@@ -80,10 +81,7 @@ const dropdownStyles = `
   display: grid;
   gap: 2px;
   padding: 4px;
-  background: ${COLORS.white};
-  border: 1px solid ${alpha(COLORS.black, 10)};
-  border-radius: 16px;
-  box-shadow: 0 4px 20px ${alpha(COLORS.black, 15)};
+  ${DROPDOWN_SURFACE}
 `
 
 export const StyledDropdown = styled.div`
@@ -112,8 +110,8 @@ export const StyledOption = styled.button<{ $selected: boolean; $disabled: boole
   height: 40px;
   padding: 0 14px;
   border: none;
-  background: ${(props) => (props.$selected ? alpha(COLORS.black, 6) : 'transparent')};
-  border-radius: 12px;
+  background: ${(props) => (props.$selected ? DROPDOWN_ITEM.selected : 'transparent')};
+  border-radius: ${DROPDOWN_ITEM.radius};
   font-size: 14px;
   font-weight: 500;
   text-align: left;
@@ -122,7 +120,7 @@ export const StyledOption = styled.button<{ $selected: boolean; $disabled: boole
   transition: background-color 0.15s ease;
 
   &:hover:not(:disabled) {
-    background: ${alpha(COLORS.black, 8)};
+    background: ${(props) => (props.$selected ? DROPDOWN_ITEM.selected : DROPDOWN_ITEM.hover)};
   }
 
   & > span {

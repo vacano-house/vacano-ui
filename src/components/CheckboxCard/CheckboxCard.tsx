@@ -1,3 +1,5 @@
+import { useImperativeHandle, useRef } from 'react'
+
 import {
   StyledContainer,
   StyledContent,
@@ -7,7 +9,8 @@ import {
 } from './styled'
 import { CheckboxCardProps } from './types'
 import { Checkbox } from '../Checkbox'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyHint } from '../shared/hotkey'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('checkbox-card')
 
@@ -17,6 +20,8 @@ export const CheckboxCard = ({
   classnames,
   description,
   disabled,
+  hotkey,
+  hotkeyOptions,
   fullWidth = false,
   label,
   onChange,
@@ -24,6 +29,16 @@ export const CheckboxCard = ({
   variant = 'normal',
   ...rest
 }: CheckboxCardProps) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useImperativeHandle(ref, () => inputRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.click(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? label,
+  })
+
   return (
     <StyledContainer
       className={css('container', className)}
@@ -35,7 +50,8 @@ export const CheckboxCard = ({
     >
       <StyledInput
         {...rest}
-        ref={ref}
+        ref={inputRef}
+        aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
         type="checkbox"
         checked={checked}
         disabled={disabled}
@@ -63,6 +79,7 @@ export const CheckboxCard = ({
           </StyledDescription>
         )}
       </StyledContent>
+      <HotkeyHint hotkey={hotkeyState} reveal="host" />
     </StyledContainer>
   )
 }

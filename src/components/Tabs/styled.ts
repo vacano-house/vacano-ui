@@ -1,5 +1,6 @@
 import styled from '@emotion/styled'
 
+import { controlFocusRing } from '../shared/field'
 import { COLORS } from '../../lib'
 
 export const StyledContainer = styled.div`
@@ -25,5 +26,9 @@ export const StyledTab = styled.button<{ $active: boolean; $disabled: boolean }>
 
   &:hover:not(:disabled) {
     background-color: ${(props) => (props.$active ? COLORS.gray : 'rgba(0, 0, 0, 0.05)')};
+  }
+
+  &:focus-visible {
+    ${controlFocusRing()}
   }
 `

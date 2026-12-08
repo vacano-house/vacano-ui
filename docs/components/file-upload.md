@@ -88,6 +88,10 @@ Use `FileUploadItem` to display individual files with upload status.
 />
 ```
 
+## Keyboard
+
+The dropzone is focusable with `Tab` (`role="button"`) and shows the kit's 2px steel-blue focus ring. Press `Enter` or `Space` to open the file dialog. A disabled dropzone is removed from the tab order.
+
 ## FileUpload Props
 
 | Prop | Type | Default | Description |

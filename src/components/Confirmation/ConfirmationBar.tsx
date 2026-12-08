@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { DEFAULT_CANCEL_LABEL, DEFAULT_CONFIRM_LABEL } from './constants'
 import { StyledActions, StyledContainer, StyledMessage, StyledOverlay } from './styled'
 import type { ConfirmationState } from './types'
 import { Button } from '../Button'
+import { HotkeyLayer } from '../../lib'
 
 type ConfirmationBarProps = {
   confirmation: ConfirmationState
@@ -49,31 +50,32 @@ export const ConfirmationBar = ({ confirmation, onDone }: ConfirmationBarProps) 
     exit(onCancel)
   }, [exit, isLoading, onCancel])
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isLoading) {
-        handleCancel()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [handleCancel, isLoading])
-
   return (
-    <>
+    <HotkeyLayer>
       <StyledOverlay $isExiting={isExiting} onClick={handleCancel} />
       <StyledContainer $isExiting={isExiting}>
         <StyledMessage>{message}</StyledMessage>
         <StyledActions>
-          <Button variant="system" size="compact" onClick={handleCancel} disabled={isLoading}>
+          <Button
+            variant="system"
+            size="compact"
+            onClick={handleCancel}
+            disabled={isLoading}
+            hotkey={['Escape']}
+          >
             {cancelLabel}
           </Button>
-          <Button variant="danger" size="compact" onClick={handleConfirm} loading={isLoading}>
+          <Button
+            variant="danger"
+            size="compact"
+            onClick={handleConfirm}
+            loading={isLoading}
+            hotkey={['Mod', 'Enter']}
+          >
             {confirmLabel}
           </Button>
         </StyledActions>
       </StyledContainer>
-    </>
+    </HotkeyLayer>
   )
 }

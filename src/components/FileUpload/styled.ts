@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 
 import { FileUploadItemStatus } from './types'
+import { controlFocusRing } from '../shared/field'
 import { COLORS } from '../../lib'
 
 export const StyledFileUpload = styled.div`
@@ -25,6 +26,11 @@ export const StyledDropzone = styled.div<{ $disabled: boolean; $dragOver: boolea
     border-color 0.15s ease,
     background-color 0.15s ease;
   opacity: ${({ $disabled }) => ($disabled ? 0.5 : 1)};
+  outline: none;
+
+  &:focus-visible {
+    ${controlFocusRing()}
+  }
 
   ${({ $disabled, $dragOver }) =>
     !$disabled &&

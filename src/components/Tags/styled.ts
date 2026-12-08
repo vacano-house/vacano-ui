@@ -1,16 +1,16 @@
 import styled from '@emotion/styled'
 
-import { VARIANT_PROPS } from './constants'
 import { TagsVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { DROPDOWN_ITEM, DROPDOWN_SURFACE, fieldBoxStyles, getFieldTokens } from '../shared/field'
 import { alpha, COLORS, Z_INDEX } from '../../lib'
 
 export const StyledContainer = styled.div`
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 `
 
 export const StyledLabel = styled(FieldLabel)`
@@ -20,64 +20,57 @@ export const StyledLabel = styled(FieldLabel)`
 export const StyledTrigger = styled.div<{
   $variant: TagsVariant
   $disabled: boolean
-  $focused: boolean
+  $hasChips: boolean
 }>`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px dashed ${(props) => VARIANT_PROPS[props.$variant].border};
-  border-radius: 8px;
-  background: ${COLORS.white};
+  min-height: 40px;
+  padding: 7px 14px 7px ${(props) => (props.$hasChips ? '8px' : '14px')};
+  border-radius: 16px;
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'text')};
-  opacity: ${(props) => (props.$disabled ? 0.5 : 1)};
-  transition: border-color 0.15s ease;
-
-  &:hover {
-    border-color: ${(props) =>
-      props.$disabled
-        ? VARIANT_PROPS[props.$variant].border
-        : props.$variant === 'error'
-          ? COLORS.red
-          : COLORS.black};
-  }
 
   ${(props) =>
-    props.$focused &&
-    `
-    outline: 2px solid ${props.$variant === 'error' ? COLORS.red : COLORS['steel-blue']};
-    outline-offset: 2px;
-  `}
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus-within',
+    })}
+
+  ${(props) => props.$disabled && '& > * { opacity: 0.6; }'}
 `
 
 export const StyledInput = styled.input<{ $disabled: boolean; $variant: TagsVariant }>`
   flex: 1;
   min-width: 80px;
+  height: 24px;
+  padding: 0;
   border: none;
   outline: none;
   background: transparent;
   font-size: 14px;
-  color: ${COLORS.black};
+  font-weight: 500;
+  color: ${(props) => getFieldTokens(props.$variant).color.static};
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'text')};
 
   &::placeholder {
-    color: ${(props) => VARIANT_PROPS[props.$variant].placeholder};
+    color: ${(props) => getFieldTokens(props.$variant).placeholder.static};
   }
 
   &:disabled {
     cursor: not-allowed;
+    color: ${(props) => getFieldTokens(props.$variant).color.disabled};
   }
 `
 
 const dropdownStyles = `
-  background-color: ${COLORS.white};
-  border: 1px solid ${alpha(COLORS.black, 15)};
-  border-radius: 8px;
-  box-shadow: 0 4px 16px ${alpha(COLORS.black, 12)};
+  display: grid;
+  gap: 2px;
+  padding: 4px;
   max-height: 200px;
   overflow-y: auto;
+  ${DROPDOWN_SURFACE}
 `
 
 const getDropdownTransform = ($open: boolean, $position: 'bottom' | 'top') => {
@@ -119,29 +112,20 @@ export const StyledOption = styled.button`
   display: flex;
   align-items: center;
   width: 100%;
-  padding: 10px 12px;
+  min-height: 40px;
+  padding: 8px 10px;
   border: none;
+  border-radius: ${DROPDOWN_ITEM.radius};
   background: transparent;
   font-size: 14px;
+  font-weight: 500;
   color: ${COLORS.black};
   text-align: left;
   cursor: pointer;
   transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: ${COLORS.gray};
-  }
-
-  &:first-of-type {
-    border-radius: 7px 7px 0 0;
-  }
-
-  &:last-of-type {
-    border-radius: 0 0 7px 7px;
-  }
-
-  &:only-child {
-    border-radius: 7px;
+    background-color: ${DROPDOWN_ITEM.hover};
   }
 `
 
@@ -149,8 +133,8 @@ export const StyledEmpty = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
-  color: ${COLORS['iron-grey']};
+  padding: 12px 14px;
+  color: ${alpha(COLORS.black, 50)};
   font-size: 14px;
   text-align: center;
 `

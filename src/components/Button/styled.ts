@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 
 import { getButtonSizeProps, getButtonVariantProps, getButtonWidthProps } from './helpers'
 import { ButtonVariant } from './types'
+import { controlFocusRing } from '../shared/field'
 import { LoaderCircle } from '../../icons/Lucide'
 import { KEYFRAMES, VacanoComponentSize } from '../../lib'
 
@@ -35,10 +36,15 @@ export const StyledButton = styled.button<StyledButtonProps>`
     border-color: ${(props) => getButtonVariantProps(props.$variant).borderColor.hover};
   }
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled),
+  &[data-pressed]:not(:disabled) {
     color: ${(props) => getButtonVariantProps(props.$variant).color.active};
     background-color: ${(props) => getButtonVariantProps(props.$variant).background.active};
     border-color: ${(props) => getButtonVariantProps(props.$variant).borderColor.active};
+  }
+
+  &:focus-visible {
+    ${controlFocusRing()}
   }
 
   &:disabled {

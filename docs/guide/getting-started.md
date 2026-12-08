@@ -15,10 +15,10 @@ Vacano UI is a React component library built with Emotion CSS-in-JS. It provides
 
 ```bash
 # Install the package
-pnpm add @vacano/ui @emotion/react
+pnpm add @vacano/ui @emotion/react @emotion/styled
 
 # or with npm
-npm install @vacano/ui @emotion/react
+npm install @vacano/ui @emotion/react @emotion/styled
 ```
 
 ## Basic Usage
@@ -53,14 +53,14 @@ The library provides three main export points:
 ## Using Icons
 
 ```tsx
-import { IconSearch, IconUser, IconSettings } from '@vacano/ui/icons'
+import { Search, User, Settings } from '@vacano/ui/icons'
 
 function Header() {
   return (
     <nav>
-      <IconSearch size={20} />
-      <IconUser size={20} />
-      <IconSettings size={20} />
+      <Search size={20} />
+      <User size={20} />
+      <Settings size={20} />
     </nav>
   )
 }
@@ -69,16 +69,14 @@ function Header() {
 ## Using Utilities
 
 ```tsx
-import { COLORS, BREAKPOINTS, useKeyBinding } from '@vacano/ui/lib'
+import { COLORS, BREAKPOINTS, useHotkey } from '@vacano/ui/lib'
 
 // Access design tokens
 console.log(COLORS.black) // '#212529'
 console.log(BREAKPOINTS.md) // 768
 
-// Use keyboard shortcuts
-useKeyBinding(['Meta', 'K'], () => {
-  console.log('Command+K pressed')
-})
+// Keyboard shortcuts: ⌘K on macOS, Ctrl+K elsewhere (see /lib/hotkeys)
+useHotkey(['Mod', 'K'], () => openPalette(), { description: 'Command palette' })
 ```
 
 ## Component Sizes

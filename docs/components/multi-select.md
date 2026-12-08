@@ -114,6 +114,32 @@ Limit the number of visible chips:
 <MultiSelect disabled value={['react']} options={options} onChange={() => {}} />
 ```
 
+## Keyboard
+
+The trigger is focusable with `Tab` (`role="combobox"`, `aria-haspopup="dialog"`, `aria-expanded`). Press `Enter`, `Space` or `ArrowDown` to open the picker modal. Chip delete buttons inside the trigger are reachable with `Tab` as well. A disabled MultiSelect is removed from the tab order.
+
+## Hotkey
+
+`hotkey` opens the picker modal. Single-key hotkeys such as `['A']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<MultiSelect label="Assignees" options={people} value={value} onChange={setValue} hotkey={['A']} />
+```
+
+The hint sits at the right edge of the trigger on hover. In the picker modal, Escape closes it (the close button shows its Esc hint). The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo on keyboard focus and while the picker modal is open |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -124,6 +150,8 @@ Limit the number of visible chips:
 | `label` | `string` | - | Label text |
 | `placeholder` | `string` | `'Select...'` | Placeholder text |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that opens the picker modal, e.g. `['A']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Open {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable component |
 | `message` | `string` | - | Message text below component (error, hint) |
 | `maxVisible` | `number` | `Infinity` | Max visible chips before showing "+N" overflow |
@@ -161,6 +189,7 @@ type MultiSelectOption = {
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [Select](/components/select) - Single option selection
 - [Tags](/components/tags) - Tag input with free-form entry
 - [CheckboxGroup](/components/checkbox-group) - Simple checkbox group

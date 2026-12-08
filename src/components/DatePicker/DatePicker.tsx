@@ -40,8 +40,9 @@ import {
   StyledYearsGrid,
 } from './styled'
 import { CalendarView, DatePickerPosition, DatePickerProps } from './types'
+import { HotkeyHint } from '../shared/hotkey'
 import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/Lucide'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyLayer, newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('date-picker')
 
@@ -67,6 +68,8 @@ export const DatePicker = ({
   variant = 'normal',
   disabled = false,
   fullWidth = false,
+  hotkey,
+  hotkeyOptions,
   label,
   message,
   portalRenderNode,
@@ -179,6 +182,19 @@ export const DatePicker = ({
     }
   }, [isControlled, onClose])
 
+  const hotkeyState = useHotkey(
+    hotkey,
+    () => {
+      triggerRef.current?.focus()
+      if (!open) handleOpen()
+    },
+    {
+      ...hotkeyOptions,
+      enabled: !disabled,
+      description: hotkeyOptions?.description ?? (label ? `Open ${label}` : undefined),
+    },
+  )
+
   const handleToggle = useCallback(() => {
     if (open) {
       handleClose()
@@ -282,12 +298,6 @@ export const DatePicker = ({
       }
     }
 
-    const handleEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        handleClose()
-      }
-    }
-
     const handleScroll = () => {
       if (open && portalRenderNode) {
         updatePosition()
@@ -302,7 +312,6 @@ export const DatePicker = ({
 
     if (open) {
       document.addEventListener('mousedown', handleClickOutside)
-      document.addEventListener('keydown', handleEscape)
 
       if (portalRenderNode) {
         window.addEventListener('scroll', handleScroll, true)
@@ -312,7 +321,6 @@ export const DatePicker = ({
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside)
-      document.removeEventListener('keydown', handleEscape)
       window.removeEventListener('scroll', handleScroll, true)
       window.removeEventListener('resize', handleResize)
     }
@@ -500,14 +508,18 @@ export const DatePicker = ({
         $disabled={disabled}
         $open={open}
         $hasValue={!!displayValue}
+        aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
         className={css('trigger', classnames?.trigger)}
       >
         <StyledTriggerText>{displayValue ?? placeholderText}</StyledTriggerText>
+        <HotkeyHint hotkey={hotkeyState} size={size} reveal="field" />
         <StyledTriggerIcon $open={open}>
           <ChevronDown size={iconSize} />
         </StyledTriggerIcon>
       </StyledTrigger>
-      {calendar}
+      <HotkeyLayer active={open} onEscape={handleClose}>
+        {calendar}
+      </HotkeyLayer>
       {message && <StyledMessage variant={variant}>{message}</StyledMessage>}
     </StyledContainer>
   )

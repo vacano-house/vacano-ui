@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { KeyboardEvent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import {
   StyledContainer,
   StyledEmpty,
+  StyledHint,
   StyledLabel,
   StyledMessage,
   StyledModalContent,
@@ -21,7 +22,7 @@ import { Chip } from '../Chip'
 import { Input } from '../Input'
 import { Modal } from '../Modal'
 import { X } from '../../icons/Lucide'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('multi-select')
 
@@ -30,6 +31,8 @@ export const MultiSelect = ({
   classnames,
   disabled = false,
   emptyMessage = 'No options found',
+  hotkey,
+  hotkeyOptions,
   label,
   maxVisible = Infinity,
   message,
@@ -65,6 +68,21 @@ export const MultiSelect = ({
     if (!disabled) {
       setIsOpen(true)
       setSearch('')
+    }
+  }
+
+  const hotkeyState = useHotkey(hotkey, handleOpen, {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? (label ? `Open ${label}` : undefined),
+  })
+
+  const handleTriggerKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return
+
+    if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault()
+      handleOpen()
     }
   }
 
@@ -111,12 +129,22 @@ export const MultiSelect = ({
       <StyledTrigger
         $variant={variant}
         $disabled={disabled}
+        $hasChips={selectedOptions.length > 0}
+        $open={isOpen}
+        role="combobox"
+        tabIndex={disabled ? -1 : 0}
+        aria-haspopup="dialog"
+        aria-expanded={isOpen}
+        aria-disabled={disabled || undefined}
+        aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
         onClick={handleOpen}
+        onKeyDown={handleTriggerKeyDown}
         className={css('trigger', classnames?.trigger)}
       >
         {selectedOptions.length === 0 ? (
           <StyledPlaceholder
             $variant={variant}
+            $disabled={disabled}
             className={css('placeholder', classnames?.placeholder)}
           >
             {placeholder}
@@ -126,7 +154,7 @@ export const MultiSelect = ({
             {visibleChips.map((opt) => (
               <Chip
                 key={opt.value}
-                variant={variant === 'error' ? 'red' : 'gray'}
+                variant="gray"
                 deletable
                 onDelete={() => handleRemove(opt.value)}
                 onClick={(e) => e.stopPropagation()}
@@ -137,7 +165,7 @@ export const MultiSelect = ({
             ))}
             {hiddenCount > 0 && (
               <Chip
-                variant={variant === 'error' ? 'red' : 'gray'}
+                variant="gray"
                 onClick={(e) => e.stopPropagation()}
                 className={css('chip', classnames?.chip)}
               >
@@ -146,6 +174,7 @@ export const MultiSelect = ({
             )}
           </>
         )}
+        <StyledHint hotkey={hotkeyState} reveal="field" />
       </StyledTrigger>
       {message && (
         <StyledMessage variant={variant} className={css('message')}>
@@ -161,7 +190,8 @@ export const MultiSelect = ({
               variant="transparent"
               size="compact"
               icon={<X />}
-              keyBindings={['Escape']}
+              aria-label="Close"
+              hotkey={['Escape']}
               onClick={handleClose}
             />
           </StyledModalHeader>

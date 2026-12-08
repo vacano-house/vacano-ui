@@ -5,6 +5,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Input as InputComponent } from './Input'
 import { InputProps } from './types'
+import { Mail, Search } from '../../icons/Lucide'
 
 const meta: Meta<typeof InputComponent> = {
   title: 'components/Input',
@@ -545,6 +546,14 @@ export const Prefix: Story = {
       <InteractiveInput fullWidth label="Email" prefix="@" placeholder="username" />
       <InteractiveInput fullWidth label="Price" prefix="$" placeholder="0.00" type="number" />
       <InteractiveInput fullWidth label="Phone" prefix="+1" placeholder="234 567 8900" />
+      <InteractiveInput fullWidth label="Search" prefix={<Search />} placeholder="Search…" />
+      <InteractiveInput
+        fullWidth
+        label="Email with icon"
+        prefix={<Mail />}
+        type="email"
+        placeholder="you@example.com"
+      />
       <InteractiveInput
         fullWidth
         label="Subdomain"

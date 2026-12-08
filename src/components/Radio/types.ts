@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, InputHTMLAttributes, ReactNode } from 'react'
 
-import { VacanoComponentProps } from '../../lib'
+import { HotkeyComponentOptions, HotkeyKeys, VacanoComponentProps } from '../../lib'
 
 export type RadioVariant = 'normal' | 'error'
 
@@ -17,4 +17,8 @@ export type RadioProps = VacanoComponentProps<HTMLInputElement, RadioClassNames>
     onChange: ChangeEventHandler<HTMLInputElement>
     label?: ReactNode
     variant?: RadioVariant
+    /** Key combination that selects the radio */
+    hotkey?: HotkeyKeys
+    /** Extra hotkey options; `description` defaults to the label */
+    hotkeyOptions?: HotkeyComponentOptions
   }

@@ -1,6 +1,6 @@
 # Validation
 
-Yup schema factories for common form validation patterns. Requires `yup` as a peer dependency.
+Yup schema factories for common form validation patterns. Lives in its own entry point, `@vacano/ui/validation`, and requires `yup` (an optional peer dependency): apps that do not import this entry do not need yup installed.
 
 *Also known as: validators, schema helpers, yup presets, validation rules*
 
@@ -13,7 +13,7 @@ Yup schema factories for common form validation patterns. Requires `yup` as a pe
 ## Import
 
 ```tsx
-import { validation } from '@vacano/ui/lib'
+import { validation } from '@vacano/ui/validation'
 
 // Use in yup schema
 const schema = yup.object({
@@ -270,7 +270,7 @@ validation.creditCard('Custom error')     // custom message
 import { useForm } from 'react-hook-form'
 import { yupResolver } from '@hookform/resolvers/yup'
 import * as yup from 'yup'
-import { validation } from '@vacano/ui/lib'
+import { validation } from '@vacano/ui/validation'
 import { FormInput, FormDatePicker } from '@vacano/ui/form'
 import { Button } from '@vacano/ui'
 

@@ -1,45 +1,55 @@
 import styled from '@emotion/styled'
 
-import { VARIANT_PROPS } from './constants'
 import { MultiSelectVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { DROPDOWN_ITEM, fieldBoxStyles, getFieldTokens } from '../shared/field'
+import { HotkeyHint } from '../shared/hotkey'
 import { COLORS } from '../../lib'
 
 export const StyledContainer = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 `
 
 export const StyledLabel = styled(FieldLabel)`
   margin-left: 6px;
 `
 
-export const StyledTrigger = styled.div<{ $variant: MultiSelectVariant; $disabled: boolean }>`
+export const StyledTrigger = styled.div<{
+  $variant: MultiSelectVariant
+  $disabled: boolean
+  $hasChips: boolean
+  $open: boolean
+}>`
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: 1px dashed ${(props) => VARIANT_PROPS[props.$variant].border};
-  border-radius: 8px;
-  background: ${COLORS.white};
+  min-height: 40px;
+  padding: 7px 14px 7px ${(props) => (props.$hasChips ? '8px' : '14px')};
+  border-radius: 16px;
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
-  opacity: ${(props) => (props.$disabled ? 0.5 : 1)};
-  transition: border-color 0.15s ease;
   text-align: left;
 
-  &:hover {
-    border-color: ${(props) =>
-      props.$disabled ? undefined : props.$variant === 'error' ? COLORS.red : COLORS.black};
-  }
+  ${(props) =>
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus-visible',
+      active: props.$open,
+    })}
+
+  ${(props) => props.$disabled && '& > * { opacity: 0.6; }'}
 `
 
-export const StyledPlaceholder = styled.span<{ $variant: MultiSelectVariant }>`
-  color: ${(props) => VARIANT_PROPS[props.$variant].placeholder};
+export const StyledPlaceholder = styled.span<{ $variant: MultiSelectVariant; $disabled: boolean }>`
   font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  color: ${(props) =>
+    getFieldTokens(props.$variant).placeholder[props.$disabled ? 'disabled' : 'static']};
 `
 
 export const StyledModalContent = styled.div`
@@ -76,13 +86,13 @@ export const StyledOption = styled.label<{ $disabled: boolean }>`
   align-items: center;
   gap: 10px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: ${DROPDOWN_ITEM.radius};
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
   opacity: ${(props) => (props.$disabled ? 0.5 : 1)};
   transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: ${(props) => (props.$disabled ? 'transparent' : COLORS.gray)};
+    background-color: ${(props) => (props.$disabled ? 'transparent' : DROPDOWN_ITEM.hover)};
   }
 `
 
@@ -103,4 +113,8 @@ export const StyledEmpty = styled.div`
 
 export const StyledMessage = styled(FieldMessage)`
   margin-left: 6px;
+`
+
+export const StyledHint = styled(HotkeyHint)`
+  margin-left: auto;
 `

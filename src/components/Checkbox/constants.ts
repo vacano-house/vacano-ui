@@ -1,15 +1,16 @@
 import { CheckboxVariant } from './types'
-import { alpha, COLORS } from '../../lib'
+import { CONTROL_BORDER } from '../shared/field'
+import { COLORS } from '../../lib'
 
 export const CHECKBOX_VARIANT_PROPS: Record<
   CheckboxVariant,
   {
     box: {
       border: string
+      borderHover: string
       borderChecked: string
       background: string
       backgroundChecked: string
-      focusShadow: string
     }
     label: string
     icon: string
@@ -17,22 +18,22 @@ export const CHECKBOX_VARIANT_PROPS: Record<
 > = {
   normal: {
     box: {
-      border: alpha(COLORS['iron-grey'], 30),
-      borderChecked: COLORS['iron-grey'],
+      border: CONTROL_BORDER.normal.static,
+      borderHover: CONTROL_BORDER.normal.hover,
+      borderChecked: COLORS['black'],
       background: COLORS['white'],
       backgroundChecked: COLORS['black'],
-      focusShadow: alpha(COLORS['iron-grey'], 30),
     },
     label: COLORS['black'],
     icon: COLORS['white'],
   },
   error: {
     box: {
-      border: COLORS['red'],
+      border: CONTROL_BORDER.error.static,
+      borderHover: CONTROL_BORDER.error.hover,
       borderChecked: COLORS['red'],
       background: COLORS['white'],
       backgroundChecked: COLORS['red'],
-      focusShadow: alpha(COLORS['red'], 30),
     },
     label: COLORS['red'],
     icon: COLORS['white'],

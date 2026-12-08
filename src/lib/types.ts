@@ -26,6 +26,8 @@ export type VacanoInteractiveElementState = {
  * @see https://developer.mozilla.org/en-US/docs/Web/API/UI_Events/Keyboard_event_key_values
  */
 export type KeyboardEventKey =
+  // Platform modifier: ⌘ on macOS / iOS, Ctrl everywhere else
+  | 'Mod'
   // Modifiers
   | 'Meta'
   | 'Control'

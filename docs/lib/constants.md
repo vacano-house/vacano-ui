@@ -9,7 +9,7 @@ Shared design tokens and configuration values.
 - Use `BREAKPOINTS` with [media query helpers](/lib/media) for responsive design.
 - Use `COLORS` for consistent color palette across your app. For color manipulation, see [Colors](/lib/colors).
 - Use `KEYFRAMES` with Emotion for reusable animations.
-- Use `KEY_SYMBOLS` with [getKeySymbols](/lib/keyboard) for keyboard shortcut display.
+- Use `KEY_SYMBOLS` through [formatHotkey](/lib/hotkeys#formatting) or the [Hotkey](/components/hotkey) component for shortcut display.
 
 ## Import
 
@@ -107,45 +107,46 @@ Each value is an Emotion `keyframes` object (created with `keyframes` from `@emo
 
 ## KEY_SYMBOLS
 
-Keyboard key to display symbol mappings. Platform-aware (macOS vs other). Used by [getKeySymbols](/lib/keyboard).
+Keyboard key to display symbol mappings, per platform. Used by [formatHotkey](/lib/hotkeys#formatting) and the [Hotkey](/components/hotkey) component.
 
 ```tsx
 import { KEY_SYMBOLS } from '@vacano/ui'
 
+// KEY_SYMBOLS.Mod     → { mac: '⌘', other: 'Ctrl' }
 // KEY_SYMBOLS.Meta    → { mac: '⌘', other: 'Win' }
-// KEY_SYMBOLS.Control → { mac: '⌃', other: 'Ctrl' }
-// KEY_SYMBOLS.Alt     → { mac: '⌥', other: 'Alt' }
-// KEY_SYMBOLS.Shift   → { mac: '⇧', other: '⇧' }
+// KEY_SYMBOLS.Shift   → { mac: '⇧', other: 'Shift' }
+// KEY_SYMBOLS.Enter   → { mac: '↵', other: 'Enter' }
 ```
 
-The type is `Partial<Record<KeyboardEventKey, { mac: string; other: string }>>`. Only the keys listed below have symbol mappings; all other `KeyboardEventKey` values (letters, digits, function keys, punctuation, numpad) are returned as-is by [getKeySymbols](/lib/keyboard).
+The type is `Partial<Record<KeyboardEventKey, { mac: string; other: string }>>`. Keys not listed (letters, digits, function keys, punctuation, numpad) are displayed as-is.
 
 | Key | macOS | Other | Category |
 |-----|-------|-------|----------|
+| `Mod` | ⌘ | Ctrl | Modifier (platform) |
 | `Meta` | ⌘ | Win | Modifier |
 | `Control` | ⌃ | Ctrl | Modifier |
 | `Alt` | ⌥ | Alt | Modifier |
-| `Shift` | ⇧ | ⇧ | Modifier |
+| `Shift` | ⇧ | Shift | Modifier |
 | `ArrowUp` | ↑ | ↑ | Navigation |
 | `ArrowDown` | ↓ | ↓ | Navigation |
 | `ArrowLeft` | ← | ← | Navigation |
 | `ArrowRight` | → | → | Navigation |
-| `Home` | ↖ | ↖ | Navigation |
-| `End` | ↘ | ↘ | Navigation |
-| `PageUp` | ⇞ | ⇞ | Navigation |
-| `PageDown` | ⇟ | ⇟ | Navigation |
-| `' '` (Space) | ␣ | ␣ | Whitespace |
-| `Enter` | Enter | Enter | Whitespace |
-| `Tab` | ⇥ | ⇥ | Whitespace |
-| `Backspace` | ⌫ | ⌫ | Editing |
-| `Delete` | ⌦ | ⌦ | Editing |
+| `Home` | ↖ | Home | Navigation |
+| `End` | ↘ | End | Navigation |
+| `PageUp` | ⇞ | PgUp | Navigation |
+| `PageDown` | ⇟ | PgDn | Navigation |
+| `' '` (Space) | Space | Space | Whitespace |
+| `Enter` | ↵ | Enter | Whitespace |
+| `Tab` | ⇥ | Tab | Whitespace |
+| `Backspace` | ⌫ | Backspace | Editing |
+| `Delete` | ⌦ | Del | Editing |
 | `Escape` | Esc | Esc | Editing |
 | `Insert` | Ins | Ins | Editing |
-| `CapsLock` | ⇪ | ⇪ | System |
-| `NumLock` | ⇭ | ⇭ | System |
+| `CapsLock` | ⇪ | Caps | System |
+| `NumLock` | ⇭ | NumLk | System |
 
 ## Related
 
 - [Colors](/lib/colors) - Color manipulation utilities
 - [Media](/lib/media) - Media query helpers using BREAKPOINTS
-- [Keyboard](/lib/keyboard) - Symbol resolution using KEY_SYMBOLS
+- [Hotkeys](/lib/hotkeys) - Symbol resolution using KEY_SYMBOLS

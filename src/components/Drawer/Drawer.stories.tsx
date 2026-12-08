@@ -76,7 +76,7 @@ const PlaygroundStory = (props: DrawerProps) => {
             <Button
               variant="transparent"
               onClick={() => setOpen(false)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -149,7 +149,7 @@ const PositionsStory = () => {
               <Button
                 variant="transparent"
                 onClick={() => setOpenPosition(null)}
-                keyBindings={['Escape']}
+                hotkey={['Escape']}
                 icon={<X />}
               />
             </div>
@@ -215,7 +215,7 @@ const SizesStory = () => {
               <Button
                 variant="transparent"
                 onClick={() => setOpenSize(null)}
-                keyBindings={['Escape']}
+                hotkey={['Escape']}
                 icon={<X />}
               />
             </div>
@@ -269,7 +269,7 @@ const WithHeaderStory = () => {
             <Button
               variant="transparent"
               onClick={() => setOpen(false)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -371,7 +371,7 @@ const WithHeaderAndFooterStory = () => {
             <Button
               variant="transparent"
               onClick={() => setOpen(false)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -548,7 +548,7 @@ const WithFormStory = () => {
             <Button
               variant="transparent"
               onClick={() => setOpen(false)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -753,7 +753,7 @@ const MixedWithContentStory = () => {
             <Button
               variant="transparent"
               onClick={() => setActiveDrawer(null)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -805,7 +805,7 @@ const MixedWithContentStory = () => {
             <Button
               variant="transparent"
               onClick={() => setActiveDrawer(null)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>
@@ -968,7 +968,7 @@ const MixedWithContentStory = () => {
             <Button
               variant="transparent"
               onClick={() => setActiveDrawer(null)}
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>

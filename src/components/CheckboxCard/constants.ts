@@ -1,4 +1,5 @@
 import { CheckboxCardVariant } from './types'
+import { FIELD_TOKENS } from '../shared/field'
 import { alpha, COLORS, VacanoInteractiveElementState } from '../../lib'
 
 type CheckboxCardVariantProps = {
@@ -6,7 +7,6 @@ type CheckboxCardVariantProps = {
   borderChecked: string
   background: VacanoInteractiveElementState
   backgroundChecked: string
-  focusRing: string
   label: VacanoInteractiveElementState
   description: VacanoInteractiveElementState
 }
@@ -14,10 +14,10 @@ type CheckboxCardVariantProps = {
 export const CHECKBOX_CARD_VARIANT_PROPS: Record<CheckboxCardVariant, CheckboxCardVariantProps> = {
   normal: {
     border: {
-      static: alpha(COLORS['black'], 20),
-      hover: alpha(COLORS['black'], 40),
-      active: alpha(COLORS['black'], 40),
-      disabled: alpha(COLORS['black'], 10),
+      static: FIELD_TOKENS.normal.border.static,
+      hover: FIELD_TOKENS.normal.border.hover,
+      active: FIELD_TOKENS.normal.border.hover,
+      disabled: FIELD_TOKENS.normal.border.disabled,
     },
     borderChecked: COLORS['black'],
     background: {
@@ -27,7 +27,6 @@ export const CHECKBOX_CARD_VARIANT_PROPS: Record<CheckboxCardVariant, CheckboxCa
       disabled: alpha(COLORS['black'], 5),
     },
     backgroundChecked: alpha(COLORS['black'], 5),
-    focusRing: alpha(COLORS['black'], 20),
     label: {
       static: COLORS['black'],
       hover: COLORS['black'],
@@ -43,10 +42,10 @@ export const CHECKBOX_CARD_VARIANT_PROPS: Record<CheckboxCardVariant, CheckboxCa
   },
   error: {
     border: {
-      static: COLORS['red'],
-      hover: COLORS['red'],
-      active: COLORS['red'],
-      disabled: alpha(COLORS['red'], 30),
+      static: FIELD_TOKENS.error.border.static,
+      hover: FIELD_TOKENS.error.border.hover,
+      active: FIELD_TOKENS.error.border.hover,
+      disabled: FIELD_TOKENS.error.border.disabled,
     },
     borderChecked: COLORS['red'],
     background: {
@@ -56,7 +55,6 @@ export const CHECKBOX_CARD_VARIANT_PROPS: Record<CheckboxCardVariant, CheckboxCa
       disabled: alpha(COLORS['red'], 5),
     },
     backgroundChecked: alpha(COLORS['red'], 5),
-    focusRing: alpha(COLORS['red'], 20),
     label: {
       static: COLORS['red'],
       hover: COLORS['red'],

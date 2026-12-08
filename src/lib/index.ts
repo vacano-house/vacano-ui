@@ -1,6 +1,4 @@
-export * from './hooks'
+export * from './hotkeys'
 export * from './utils'
 export * from './constants'
 export * from './types'
-
-export * as validation from './validation'

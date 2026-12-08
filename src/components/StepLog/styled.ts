@@ -2,6 +2,7 @@ import { css, keyframes } from '@emotion/react'
 import styled from '@emotion/styled'
 
 import { type StepLogStatus } from './types'
+import { controlFocusRing } from '../shared/field'
 import { alpha, COLORS } from '../../lib'
 
 export const StyledContainer = styled.div`
@@ -42,6 +43,11 @@ export const StyledHeader = styled.button<StyledHeaderProps>`
   &:hover {
     background-color: ${({ $interactive }) =>
       $interactive ? alpha(COLORS.black, 3) : 'transparent'};
+  }
+
+  &:focus-visible {
+    ${controlFocusRing()}
+    outline-offset: -2px;
   }
 `
 

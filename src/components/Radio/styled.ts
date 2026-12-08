@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 
 import { getRadioVariantProps } from './helpers'
 import { RadioVariant } from './types'
+import { controlFocusRing } from '../shared/field'
 
 type StyledContainerProps = {
   $disabled: boolean
@@ -10,6 +11,7 @@ type StyledContainerProps = {
 
 type StyledBoxProps = {
   $checked: boolean
+  $disabled: boolean
   $variant: RadioVariant
 }
 
@@ -59,6 +61,17 @@ export const StyledBox = styled.span<StyledBoxProps>`
     border-color 0.15s ease,
     background-color 0.15s ease,
     box-shadow 0.15s ease;
+
+  label:hover > & {
+    border-color: ${(props) =>
+      props.$disabled || props.$checked
+        ? undefined
+        : getRadioVariantProps(props.$variant).box.borderHover};
+  }
+
+  input:focus-visible + & {
+    ${(props) => controlFocusRing(props.$variant)}
+  }
 `
 
 export const StyledDot = styled.span<StyledDotProps>`

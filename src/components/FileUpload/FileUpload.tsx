@@ -87,6 +87,13 @@ export const FileUpload = ({
     inputRef.current?.click()
   }
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      handleClick()
+    }
+  }
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     processFiles(e.target.files)
     if (inputRef.current) {
@@ -120,6 +127,7 @@ export const FileUpload = ({
         $disabled={disabled}
         $dragOver={dragOver}
         onClick={handleClick}
+        onKeyDown={handleKeyDown}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}

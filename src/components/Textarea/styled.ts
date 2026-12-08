@@ -1,13 +1,15 @@
 import styled from '@emotion/styled'
 
-import { getTextareaVariantProps } from './helpers'
 import { TextareaVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
-import { COLORS } from '../../lib'
+import { fieldBoxStyles, getFieldTokens } from '../shared/field'
+import { OverlayHotkeyHint } from '../shared/hotkey'
+import { alpha, COLORS } from '../../lib'
 
 type StyledTextareaProps = {
   $variant: TextareaVariant
+  $disabled: boolean
 }
 
 export const StyledContainer = styled.div<{ $fullWidth: boolean }>`
@@ -21,6 +23,15 @@ export const StyledLabel = styled(FieldLabel)`
   margin-left: 6px;
 `
 
+export const StyledTextareaField = styled.div`
+  position: relative;
+  display: grid;
+`
+
+export const StyledTextareaHint = styled(OverlayHotkeyHint)`
+  top: 9px;
+`
+
 export const StyledTextarea = styled.textarea<StyledTextareaProps>`
   flex: 1;
   min-width: 0;
@@ -28,27 +39,30 @@ export const StyledTextarea = styled.textarea<StyledTextareaProps>`
   font-size: 14px;
   font-weight: 500;
   font-family: inherit;
+  line-height: 1.5;
   padding: 10px 14px;
   border-radius: 16px;
   resize: vertical;
+  color: ${(props) => getFieldTokens(props.$variant).color.static};
 
-  color: ${(props) => getTextareaVariantProps(props.$variant).color.static};
-  border: 1px solid ${(props) => getTextareaVariantProps(props.$variant).border.static};
-  background-color: ${(props) => getTextareaVariantProps(props.$variant).background.static};
+  ${(props) =>
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus',
+    })}
 
   &::placeholder {
-    color: ${(props) => getTextareaVariantProps(props.$variant).placeholder.static};
+    color: ${(props) => getFieldTokens(props.$variant).placeholder.static};
   }
 
   &:disabled {
     cursor: not-allowed;
     resize: none;
-    color: ${(props) => getTextareaVariantProps(props.$variant).color.disabled};
-    background-color: ${(props) => getTextareaVariantProps(props.$variant).background.disabled};
-    border-color: ${(props) => getTextareaVariantProps(props.$variant).border.disabled};
+    color: ${(props) => getFieldTokens(props.$variant).color.disabled};
 
     &::placeholder {
-      color: ${(props) => getTextareaVariantProps(props.$variant).placeholder.disabled};
+      color: ${(props) => getFieldTokens(props.$variant).placeholder.disabled};
     }
   }
 `
@@ -70,5 +84,5 @@ export const StyledCounter = styled.span<{ $variant: TextareaVariant }>`
   margin-left: auto;
   font-size: 12px;
   font-weight: 500;
-  color: ${(props) => (props.$variant === 'error' ? COLORS.red : COLORS['iron-grey'])};
+  color: ${(props) => (props.$variant === 'error' ? COLORS.red : alpha(COLORS.black, 55))};
 `

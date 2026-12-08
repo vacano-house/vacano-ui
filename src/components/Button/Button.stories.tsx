@@ -31,7 +31,7 @@ const meta: Meta<typeof ButtonComponent> = {
     fullWidth: { control: 'boolean' },
     loading: { control: 'boolean' },
     type: { control: 'select', options: ['button', 'submit', 'reset', 'link'] },
-    keyBindings: { control: 'object' },
+    hotkey: { control: 'object' },
   },
 }
 
@@ -435,7 +435,7 @@ const KeyBindingButton = ({ children, ...props }: React.ComponentProps<typeof Bu
   )
 }
 
-export const WithKeyBindings: Story = {
+export const WithHotkey: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
@@ -444,13 +444,13 @@ export const WithKeyBindings: Story = {
           Buttons with Keyboard Shortcuts — click or press the shortcut to see feedback
         </div>
         <div style={{ border: '1px dashed #ccc', padding: 16, display: 'flex', gap: 16 }}>
-          <KeyBindingButton keyBindings={['Meta', 'S']} variant="normal">
+          <KeyBindingButton hotkey={['Mod', 'S']} variant="normal">
             Save
           </KeyBindingButton>
-          <KeyBindingButton keyBindings={['Meta', 'Enter']} variant="system">
+          <KeyBindingButton hotkey={['Mod', 'Enter']} variant="system">
             Submit
           </KeyBindingButton>
-          <KeyBindingButton keyBindings={['Escape']} variant="transparent">
+          <KeyBindingButton hotkey={['Escape']} variant="transparent">
             Cancel
           </KeyBindingButton>
         </div>
@@ -458,13 +458,13 @@ export const WithKeyBindings: Story = {
       <div>
         <div style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>With Icons and Shortcuts</div>
         <div style={{ border: '1px dashed #ccc', padding: 16, display: 'flex', gap: 16 }}>
-          <KeyBindingButton icon={<Plus />} keyBindings={['Meta', 'N']} variant="normal">
+          <KeyBindingButton icon={<Plus />} hotkey={['Mod', 'N']} variant="normal">
             New
           </KeyBindingButton>
-          <KeyBindingButton icon={<Search />} keyBindings={['Meta', 'K']} variant="system">
+          <KeyBindingButton icon={<Search />} hotkey={['Mod', 'K']} variant="system">
             Search
           </KeyBindingButton>
-          <KeyBindingButton icon={<Trash2 />} keyBindings={['Delete']} variant="danger">
+          <KeyBindingButton icon={<Trash2 />} hotkey={['Delete']} variant="danger">
             Delete
           </KeyBindingButton>
         </div>
@@ -472,10 +472,10 @@ export const WithKeyBindings: Story = {
       <div>
         <div style={{ marginBottom: 8, fontSize: 12, color: '#666' }}>Single Key Shortcuts</div>
         <div style={{ border: '1px dashed #ccc', padding: 16, display: 'flex', gap: 16 }}>
-          <KeyBindingButton keyBindings={['Enter']} variant="normal">
+          <KeyBindingButton hotkey={['Enter']} variant="normal">
             Confirm
           </KeyBindingButton>
-          <KeyBindingButton keyBindings={[' ']} variant="system">
+          <KeyBindingButton hotkey={[' ']} variant="system">
             Toggle
           </KeyBindingButton>
         </div>
@@ -942,7 +942,7 @@ export const MixedWithContent: Story = {
             <ButtonComponent icon={<Edit />} variant="system" size="compact" />
             <ButtonComponent icon={<Trash2 />} variant="danger" size="compact" />
           </div>
-          <ButtonComponent variant="normal" keyBindings={['Meta', 'S']}>
+          <ButtonComponent variant="normal" hotkey={['Mod', 'S']}>
             Save Changes
           </ButtonComponent>
         </div>

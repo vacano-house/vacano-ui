@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.17.0-blue" />
+  <img src="https://img.shields.io/badge/version-2.0.0-blue" />
   <a href="https://www.npmjs.com/package/@vacano/ui"><img src="https://img.shields.io/npm/v/@vacano/ui" alt="npm version" /></a>
   <a href="https://github.com/vacano-house/vacano-ui/blob/master/LICENSE.md"><img src="https://img.shields.io/npm/l/@vacano/ui" alt="license" /></a>
 </p>
@@ -24,13 +24,19 @@
 - **TypeScript** - Full TypeScript support with strict typing
 - **Emotion CSS-in-JS** - Styled components with transient props
 - **Customizable** - All components accept `className` and `classnames` props
+- **Hotkeys** - `hotkey` prop on every interactive component, in-place hints on hover, a global on/off switch and layers for overlays
+- **SSR-ready** - Emotion and React stay external: one Emotion instance, styles rendered on the server
 - **React 19** - Built for the latest React version
 
 ## Installation
 
 ```bash
-pnpm add @vacano/ui @emotion/react
+pnpm add @vacano/ui @emotion/react @emotion/styled
 ```
+
+Optional peers: `react-hook-form` for `@vacano/ui/form`, `yup` for `@vacano/ui/validation`.
+
+Upgrading from 1.x? See the [migration guide](https://ui.vacano.io/guide/migration-v2).
 
 ## Quick Start
 
@@ -57,40 +63,58 @@ function App() {
 |--------|-------------|
 | `@vacano/ui` | Main components |
 | `@vacano/ui/icons` | Lucide icon components |
-| `@vacano/ui/lib` | Utilities, hooks, constants, and types |
+| `@vacano/ui/lib` | Utilities, hotkeys (`HotkeysProvider`, `useHotkey`), constants, and types |
 | `@vacano/ui/form` | react-hook-form wrappers (FormInput, FormSelect, etc.) |
+| `@vacano/ui/validation` | Yup schema factories (`validation.email()`, …) |
+
+## Hotkeys
+
+```tsx
+import { Button, Input } from '@vacano/ui'
+import { HotkeysProvider } from '@vacano/ui/lib'
+
+<HotkeysProvider enabled={settings.shortcuts} hints="hover">
+  <Button hotkey={['Mod', 'S']} onClick={save}>Save</Button>
+  <Input label="Search" hotkey={['/']} />
+</HotkeysProvider>
+```
+
+`Mod` is ⌘ on macOS and Ctrl elsewhere. Hints appear inside the component on hover; overlays (Modal, Drawer) suspend page shortcuts. See [Hotkeys](https://ui.vacano.io/lib/hotkeys).
 
 ## Components
 
 ### Form
 Autocomplete, Button, Checkbox, CheckboxCard, CheckboxGroup, DatePicker, FileUpload, Input, MultiSelect, OtpCode, Radio, RadioCard, RadioGroup, Select, Tags, Textarea, Toggle, ToggleCard, ToggleGroup
 
+### Form Wrappers
+17 `Form*` components for react-hook-form (`@vacano/ui/form`): FormInput, FormSelect, FormCheckbox, …
+
 ### Data Display
-Badge, Card, Chip, DateRange, Hashtag, Heading, Overline, Progress, Stat, Tabs, User
+Avatar, AvatarGroup, Badge, Card, Chip, DateRange, Hashtag, Heading, Overline, Progress, Skeleton, StepLog, Stat, Tabs, Timeline, User
 
 ### Feedback
-Confirmation, Modal, Drawer, Notification, NotifyConfirmation, SaveProgress, Spinner, Toastr, Tooltip
+Alert, EmptyState, Confirmation, Modal, NotifyConfirmation, Drawer, Notification, PendingScreen, SaveProgress, Spinner, Toastr, Tooltip
 
 ### Layout
-Container, Divider, Panel
+Container, Divider, ShellScreen, Panel
 
 ### Navigation
-Breadcrumbs, Dropdown, Pagination, Stepper
+Accordion, Breadcrumbs, Dropdown, MenuButton, Pagination, Stepper
 
 ### Utility
-FieldLabel, FieldMessage, FieldRow, GlobalStyle, ImageCropper, KeysBindings, KeySymbol
+FieldLabel, FieldMessage, GlobalStyle, Hotkey, HotkeysCheatSheet, Kbd, SplitFlapText, FieldRow
 
 ## Icons
 
 ```tsx
-import { IconSearch, IconUser, IconSettings } from '@vacano/ui/icons'
+import { Search, User, Settings } from '@vacano/ui/icons'
 
 function Header() {
   return (
     <nav>
-      <IconSearch size={20} />
-      <IconUser size={20} />
-      <IconSettings size={20} />
+      <Search size={20} />
+      <User size={20} />
+      <Settings size={20} />
     </nav>
   )
 }
@@ -101,6 +125,7 @@ function Header() {
 - Node.js >= 22.0.0
 - React >= 19.0.0
 - @emotion/react >= 11.0.0
+- @emotion/styled >= 11.0.0
 
 ## Development
 

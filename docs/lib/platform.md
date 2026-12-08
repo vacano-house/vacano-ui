@@ -73,5 +73,5 @@ Both functions check `typeof navigator === 'undefined'` and return `'unknown'` w
 
 ## Related
 
-- [Keyboard](/lib/keyboard) - Uses OS detection for platform-specific key symbols
+- [Hotkeys](/lib/hotkeys) - Uses OS detection for `Mod` (⌘ / Ctrl) and platform key symbols
 - [Types](/lib/types) - `OperatingSystem` and `Browser` type definitions

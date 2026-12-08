@@ -2,13 +2,15 @@ import { createPortal } from 'react-dom'
 
 import { StyledContainer } from './styled'
 import { DrawerProps } from './types'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyLayer, newClassNameGetter } from '../../lib'
 
 const css = newClassNameGetter('drawer')
 export const Drawer = ({
   animated,
   children,
   className,
+  closeOnEscape = true,
+  onClose,
   open,
   position = 'right',
   ref,
@@ -20,16 +22,18 @@ export const Drawer = ({
   }
 
   return createPortal(
-    <StyledContainer
-      {...rest}
-      ref={ref}
-      className={css('container', className)}
-      $animated={Boolean(animated)}
-      $position={position}
-      $size={size}
-    >
-      {children}
-    </StyledContainer>,
+    <HotkeyLayer onEscape={closeOnEscape ? onClose : undefined}>
+      <StyledContainer
+        {...rest}
+        ref={ref}
+        className={css('container', className)}
+        $animated={Boolean(animated)}
+        $position={position}
+        $size={size}
+      >
+        {children}
+      </StyledContainer>
+    </HotkeyLayer>,
     document.body,
   )
 }

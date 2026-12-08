@@ -15,8 +15,9 @@ import {
   StyledTriggerText,
 } from './styled'
 import { SelectProps } from './types'
+import { HotkeyHint } from '../shared/hotkey'
 import { Check, ChevronDown } from '../../icons/Lucide'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyLayer, newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('select')
 
@@ -31,6 +32,8 @@ export const Select = ({
   classnames,
   disabled = false,
   fullWidth = false,
+  hotkey,
+  hotkeyOptions,
   label,
   message,
   onChange,
@@ -89,6 +92,19 @@ export const Select = ({
     setIsOpen(false)
     triggerRef.current?.focus()
   }
+
+  const hotkeyState = useHotkey(
+    hotkey,
+    () => {
+      triggerRef.current?.focus()
+      if (options.length > 0) setIsOpen(true)
+    },
+    {
+      ...hotkeyOptions,
+      enabled: !disabled,
+      description: hotkeyOptions?.description ?? (label ? `Open ${label}` : undefined),
+    },
+  )
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (disabled || options.length === 0) return
@@ -232,20 +248,23 @@ export const Select = ({
         $variant={variant}
         $disabled={disabled}
         $hasValue={Boolean(selectedOption)}
+        $open={isOpen}
         disabled={disabled}
         onClick={() => !disabled && options.length > 0 && setIsOpen((prev) => !prev)}
         onKeyDown={handleKeyDown}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
         className={css('trigger', classnames?.trigger)}
       >
         <StyledTriggerText>{selectedOption?.label ?? placeholder}</StyledTriggerText>
+        <HotkeyHint hotkey={hotkeyState} size={size} reveal="field" />
         <StyledChevron $open={isOpen}>
           <ChevronDown size={16} />
         </StyledChevron>
       </StyledTrigger>
 
-      {isOpen && dropdown}
+      {isOpen && <HotkeyLayer onEscape={() => setIsOpen(false)}>{dropdown}</HotkeyLayer>}
       {message && <StyledMessage variant={variant}>{message}</StyledMessage>}
     </StyledContainer>
   )

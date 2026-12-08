@@ -70,6 +70,18 @@ const [code, setCode] = useState('')
 - Numeric input only
 - `autoComplete="one-time-code"` for SMS autofill
 
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo on the focused cell |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |

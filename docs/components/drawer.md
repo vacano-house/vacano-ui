@@ -78,6 +78,17 @@ const [open, setOpen] = useState(false)
 </Drawer>
 ```
 
+## Hotkeys
+
+While open, the drawer is a [hotkey layer](/lib/hotkeys#layers): hotkeys of the page underneath are suspended and only hotkeys of components inside it fire. Pass `onClose` to close it with Escape (`closeOnEscape={false}` turns that off).
+
+```tsx
+<Drawer open={open} onClose={() => setOpen(false)}>
+  <ToggleCard label="Compact mode" checked={compact} onChange={toggleCompact} hotkey={['M']} />
+  <Button hotkey={['Mod', 'Enter']} onClick={apply}>Apply</Button>
+</Drawer>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -86,6 +97,8 @@ const [open, setOpen] = useState(false)
 | `children` | `ReactNode` | - | Drawer content |
 | `position` | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` | Edge of the screen the drawer slides from |
 | `size` | `string` | `'400px'` | Width (for left/right) or height (for top/bottom) of the drawer |
+| `onClose` | `() => void` | - | Called when the user asks to close. With `closeOnEscape` the Escape key calls it |
+| `closeOnEscape` | `boolean` | `true` | Close on Escape when `onClose` is set |
 | `animated` | `boolean` | `false` | Enable slide-in animation |
 | `className` | `string` | - | CSS class name for the root container |
 | `ref` | `Ref<HTMLDivElement>` | - | Ref forwarded to the root container |

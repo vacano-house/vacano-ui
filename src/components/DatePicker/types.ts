@@ -1,4 +1,9 @@
-import { VacanoComponentProps, VacanoComponentSize } from '../../lib'
+import {
+  HotkeyComponentOptions,
+  HotkeyKeys,
+  VacanoComponentProps,
+  VacanoComponentSize,
+} from '../../lib'
 
 export type DatePickerMode = 'date' | 'month' | 'year'
 
@@ -37,6 +42,10 @@ export type DatePickerProps = VacanoComponentProps<HTMLDivElement, DatePickerCla
   size?: VacanoComponentSize
   /** Input style variant */
   variant?: DatePickerVariant
+  /** Key combination that opens the calendar */
+  hotkey?: HotkeyKeys
+  /** Extra hotkey options; `description` defaults to "Open {label}" */
+  hotkeyOptions?: HotkeyComponentOptions
   /** Whether the picker is disabled */
   disabled?: boolean
   /** Full width mode */

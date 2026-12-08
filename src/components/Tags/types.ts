@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { VacanoComponentProps } from '../../lib'
+import { HotkeyComponentOptions, HotkeyKeys, VacanoComponentProps } from '../../lib'
 
 export type TagsOption = {
   value: string
@@ -27,6 +27,10 @@ export type TagsProps = VacanoComponentProps<HTMLDivElement, TagsClassNames> & {
   label?: string
   placeholder?: string
   variant?: TagsVariant
+  /** Key combination that focuses the tag input */
+  hotkey?: HotkeyKeys
+  /** Extra hotkey options; `description` defaults to "Focus {label}" */
+  hotkeyOptions?: HotkeyComponentOptions
   disabled?: boolean
   freeSolo?: boolean
   createKey?: TagsCreateKey

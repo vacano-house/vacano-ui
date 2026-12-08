@@ -1,15 +1,18 @@
 import styled from '@emotion/styled'
 
-import { getInputSizeProps, getInputVariantProps } from './helpers'
+import { INPUT_PREFIX_GAP } from './constants'
+import { getInputSizeProps } from './helpers'
 import { InputVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { fieldBoxStyles, getFieldTokens } from '../shared/field'
 import { alpha, COLORS, VacanoComponentSize } from '../../lib'
 
 type StyledInputProps = {
   $size: VacanoComponentSize
   $variant: InputVariant
-  $hasPrefix: boolean
+  $wrapped: boolean
+  $disabled: boolean
 }
 
 export const StyledInputContainer = styled.div<{ $fullWidth: boolean }>`
@@ -33,35 +36,50 @@ export const StyledInputWrapper = styled.div<{
   $disabled: boolean
 }>`
   display: flex;
-  align-items: stretch;
-  border: 1px solid
-    ${(props) =>
-      getInputVariantProps(props.$variant).border[props.$disabled ? 'disabled' : 'static']};
+  align-items: center;
+  gap: 8px;
+  padding: 0 ${(props) => getInputSizeProps(props.$size).inset};
   border-radius: ${(props) => getInputSizeProps(props.$size).radius};
-  overflow: hidden;
+  cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'text')};
+
+  ${(props) =>
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus-within',
+    })}
 `
 
 export const StyledPrefix = styled.span<{
   $size: VacanoComponentSize
   $variant: InputVariant
   $disabled: boolean
+  $textual: boolean
 }>`
-  display: flex;
+  display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: ${(props) => getInputSizeProps(props.$size).padding};
+  /* the wrapper gap is 8px: text prefixes sit closer to the value */
+  margin-right: ${(props) =>
+    props.$textual
+      ? `calc(${INPUT_PREFIX_GAP.text} - 8px)`
+      : `calc(${INPUT_PREFIX_GAP.icon} - 8px)`};
   font-size: 14px;
   font-weight: 500;
-  white-space: nowrap;
+  white-space: pre;
   user-select: none;
-  cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'default')};
   color: ${(props) =>
-    getInputVariantProps(props.$variant).color[props.$disabled ? 'disabled' : 'static']};
-  background-color: ${(props) =>
-    props.$variant === 'error' ? alpha(COLORS.red, 8) : alpha(COLORS.black, 6)};
-  border-right: 1px solid
-    ${(props) =>
-      getInputVariantProps(props.$variant).border[props.$disabled ? 'disabled' : 'static']};
+    props.$disabled ? getFieldTokens(props.$variant).color.disabled : alpha(COLORS.black, 55)};
+  transition: color 0.15s ease;
+
+  & svg {
+    width: ${(props) => getInputSizeProps(props.$size).prefixSize};
+    height: ${(props) => getInputSizeProps(props.$size).prefixSize};
+  }
+
+  div:focus-within > & {
+    color: ${(props) => alpha(COLORS.black, props.$textual ? 55 : 80)};
+  }
 `
 
 export const StyledInput = styled.input<StyledInputProps>`
@@ -71,27 +89,35 @@ export const StyledInput = styled.input<StyledInputProps>`
   font-size: 14px;
   font-weight: 500;
   height: ${(props) => getInputSizeProps(props.$size).height};
-  padding: ${(props) => getInputSizeProps(props.$size).padding};
-  border-radius: ${(props) => (props.$hasPrefix ? '0' : getInputSizeProps(props.$size).radius)};
+  padding: 0 ${(props) => getInputSizeProps(props.$size).inset};
+  border-radius: ${(props) => getInputSizeProps(props.$size).radius};
+  color: ${(props) => getFieldTokens(props.$variant).color.static};
 
-  color: ${(props) => getInputVariantProps(props.$variant).color.static};
-  border: ${(props) =>
-    props.$hasPrefix ? 'none' : `1px solid ${getInputVariantProps(props.$variant).border.static}`};
-  background-color: ${(props) => getInputVariantProps(props.$variant).background.static};
+  ${(props) =>
+    props.$wrapped
+      ? `
+    height: calc(${getInputSizeProps(props.$size).height} - 2px);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background-color: transparent;
+  `
+      : fieldBoxStyles({
+          tone: props.$variant,
+          disabled: props.$disabled,
+          focusSelector: '&:focus',
+        })}
 
   &::placeholder {
-    color: ${(props) => getInputVariantProps(props.$variant).placeholder.static};
+    color: ${(props) => getFieldTokens(props.$variant).placeholder.static};
   }
 
   &:disabled {
     cursor: not-allowed;
-    color: ${(props) => getInputVariantProps(props.$variant).color.disabled};
-    background-color: ${(props) => getInputVariantProps(props.$variant).background.disabled};
-    border-color: ${(props) =>
-      props.$hasPrefix ? 'transparent' : getInputVariantProps(props.$variant).border.disabled};
+    color: ${(props) => getFieldTokens(props.$variant).color.disabled};
 
     &::placeholder {
-      color: ${(props) => getInputVariantProps(props.$variant).placeholder.disabled};
+      color: ${(props) => getFieldTokens(props.$variant).placeholder.disabled};
     }
   }
 `

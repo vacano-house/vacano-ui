@@ -7,7 +7,7 @@ import { FormDatePicker } from './FormDatePicker'
 import { FormInput } from '../FormInput'
 import { FormSelect } from '../FormSelect'
 import { Button, FieldRow } from '../../components'
-import { validation } from '../../lib'
+import { validation } from '../../validation'
 
 const meta: Meta<typeof FormDatePicker> = {
   title: 'form/FormDatePicker',

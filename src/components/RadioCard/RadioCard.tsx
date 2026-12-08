@@ -1,3 +1,5 @@
+import { useImperativeHandle, useRef } from 'react'
+
 import {
   StyledContainer,
   StyledContent,
@@ -7,7 +9,8 @@ import {
 } from './styled'
 import { RadioCardProps } from './types'
 import { Radio } from '../Radio'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyHint } from '../shared/hotkey'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('radio-card')
 
@@ -17,6 +20,8 @@ export const RadioCard = ({
   classnames,
   description,
   disabled,
+  hotkey,
+  hotkeyOptions,
   fullWidth = false,
   label,
   onChange,
@@ -24,6 +29,16 @@ export const RadioCard = ({
   variant = 'normal',
   ...rest
 }: RadioCardProps) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useImperativeHandle(ref, () => inputRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.click(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? label,
+  })
+
   return (
     <StyledContainer
       className={css('container', className)}
@@ -35,7 +50,8 @@ export const RadioCard = ({
     >
       <StyledInput
         {...rest}
-        ref={ref}
+        ref={inputRef}
+        aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
         type="radio"
         checked={checked}
         disabled={disabled}
@@ -63,6 +79,7 @@ export const RadioCard = ({
           </StyledDescription>
         )}
       </StyledContent>
+      <HotkeyHint hotkey={hotkeyState} reveal="host" />
     </StyledContainer>
   )
 }

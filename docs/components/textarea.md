@@ -85,12 +85,36 @@ const [value, setValue] = useState('')
 <Textarea label="Description" count={200} placeholder="Max 200 characters" />
 ```
 
+## Hotkey
+
+`hotkey` focuses the textarea. Single-key hotkeys such as `['N']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Textarea label="Notes" hotkey={['N']} />
+```
+
+The hint is pinned to the top-right corner on hover and hides while the textarea is focused. The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo while the textarea has focus |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `label` | `string` | - | Label text above the field |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that focuses the textarea, e.g. `['N']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Focus {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `rows` | `number` | `4` | Number of visible rows |
 | `fullWidth` | `boolean` | `false` | Takes full container width |
 | `message` | `string` | - | Message text below textarea (error, hint) |
@@ -111,6 +135,7 @@ All standard HTML textarea attributes are also supported (e.g. `value`, `onChang
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [Input](/components/input) - Single-line text input
 - [FieldLabel](/components/field-label) - Standalone form label
 - [FieldMessage](/components/field-message) - Validation and helper messages

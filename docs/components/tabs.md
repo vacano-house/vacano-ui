@@ -70,6 +70,22 @@ const [activeTab, setActiveTab] = useState('tab1')
 </div>
 ```
 
+## Hotkeys
+
+Each `TabItem` can have a `hotkey`. The hint lives inside the tab: its space is reserved, on hover or keyboard focus the label slides aside and the key fades in. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Tabs
+  value={tab}
+  onChange={setTab}
+  tabs={[
+    { value: 'overview', label: 'Overview', hotkey: ['1'] },
+    { value: 'activity', label: 'Activity', hotkey: ['2'] },
+    { value: 'history', label: 'History', hotkey: ['3'] },
+  ]}
+/>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -88,6 +104,7 @@ const [activeTab, setActiveTab] = useState('tab1')
 | `value` | `string` | **required** | Unique tab identifier |
 | `label` | `string` | **required** | Tab display label |
 | `disabled` | `boolean` | `false` | Disable this tab |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that selects the tab, e.g. `['1']` or `['Alt', '1']`. Inactive while the tab is disabled. Listed in the cheat sheet under the `Tabs` group with the tab label |
 
 ### ClassNames
 

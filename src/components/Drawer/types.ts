@@ -11,4 +11,11 @@ export type DrawerProps = VacanoComponentProps<HTMLDivElement> &
     children?: ReactNode
     position?: DrawerPosition
     size?: string
+    /**
+     * Called when the user asks to close the drawer. With `closeOnEscape` (default) the
+     * Escape key calls it.
+     */
+    onClose?: () => void
+    /** Close on Escape when `onClose` is set. Default `true` */
+    closeOnEscape?: boolean
   }

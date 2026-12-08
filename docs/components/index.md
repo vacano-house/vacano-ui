@@ -143,8 +143,9 @@ Helper components for forms, keyboard shortcuts, and styling.
 | [FieldMessage](/components/field-message) | Validation message, hint, or error below form fields |
 | [FieldRow](/components/field-row) | Grid container for horizontal field alignment (CSS Subgrid) |
 | [GlobalStyle](/components/global-style) | Global CSS reset and base styles (required) |
-| [KeysBindings](/components/keys-bindings) | Keyboard shortcut display (e.g. Cmd+S) |
-| [KeySymbol](/components/key-symbol) | Single key symbol display |
+| [Hotkey](/components/hotkey) | Key combination display with platform symbols (e.g. ⌘S / Ctrl+S) |
+| [HotkeysCheatSheet](/components/hotkeys-cheat-sheet) | Live list of registered keyboard shortcuts |
+| [Kbd](/components/kbd) | Single key display |
 
 ---
 

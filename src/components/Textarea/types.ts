@@ -1,6 +1,6 @@
 import type { TextareaHTMLAttributes } from 'react'
 
-import { VacanoComponentProps } from '../../lib'
+import { HotkeyComponentOptions, HotkeyKeys, VacanoComponentProps } from '../../lib'
 
 export type TextareaClassNames = {
   textarea?: string
@@ -14,6 +14,10 @@ export type TextareaProps = VacanoComponentProps<HTMLTextAreaElement, TextareaCl
     fullWidth?: boolean
     label?: string
     variant?: TextareaVariant
+    /** Key combination that focuses the textarea */
+    hotkey?: HotkeyKeys
+    /** Extra hotkey options; `description` defaults to "Focus {label}" */
+    hotkeyOptions?: HotkeyComponentOptions
     message?: string
     count?: number
   }

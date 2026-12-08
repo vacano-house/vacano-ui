@@ -66,6 +66,22 @@ const [enabled, setEnabled] = useState(false)
 <ToggleCard disabled checked={true} onChange={() => {}} label="Disabled" />
 ```
 
+## Hotkey
+
+`hotkey` toggles the card (fires `onChange` like a click). The hint appears between the text and the switch on hover and on keyboard focus. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<ToggleCard label="Compact mode" checked={compact} onChange={(e) => setCompact(e.target.checked)} hotkey={['M']} />
+```
+
+## States
+
+| State | Appearance |
+|---|---|
+| Hover | Border darkens |
+| Keyboard focus | 2px steel-blue ring with a 2px offset around the card (red for `variant="error"`), shown only for keyboard navigation (`:focus-visible`) |
+| Disabled | Reduced opacity, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -76,6 +92,8 @@ const [enabled, setEnabled] = useState(false)
 | `description` | `string` | - | Description text |
 | `fullWidth` | `boolean` | `false` | Full width card |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that toggles the card. Inactive while `disabled` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable card |
 | `className` | `string` | - | CSS class for root element |
 | `classnames` | `ToggleCardClassNames` | - | Custom class names for inner elements |

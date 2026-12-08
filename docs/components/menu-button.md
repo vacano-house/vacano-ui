@@ -53,6 +53,8 @@ const [open, setOpen] = useState(false)
 | `onOpenChange` | `(open: boolean) => void` | - | Callback fired when the open state changes |
 | `size` | `'compact' \| 'default'` | `'default'` | Button size |
 | `disabled` | `boolean` | `false` | Disables the button and prevents interaction |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that toggles the menu, e.g. `['Mod', 'B']`. The square button shows no inline hint; the hotkey is exposed via `aria-keyshortcuts` and listed in `HotkeysCheatSheet` as "Toggle menu" |
+| `hotkeyOptions` | `HotkeyComponentOptions` | - | Cheat-sheet `description` (default `"Toggle menu"`) and `group` |
 | `className` | `string` | - | CSS class name for the root button element |
 | `classnames` | `MenuButtonClassNames` | - | Custom class names for sub-elements |
 | `ref` | `Ref<HTMLButtonElement>` | - | Ref forwarded to the root button element |

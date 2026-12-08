@@ -1,3 +1,5 @@
+import { useImperativeHandle, useRef } from 'react'
+
 import {
   StyledContainer,
   StyledCounter,
@@ -5,9 +7,11 @@ import {
   StyledLabel,
   StyledMessage,
   StyledTextarea,
+  StyledTextareaField,
+  StyledTextareaHint,
 } from './styled'
 import { TextareaProps } from './types'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('textarea')
 
@@ -17,6 +21,8 @@ export const Textarea = ({
   count,
   disabled,
   fullWidth,
+  hotkey,
+  hotkeyOptions,
   label,
   message,
   ref,
@@ -25,6 +31,16 @@ export const Textarea = ({
   rows = 4,
   ...rest
 }: TextareaProps) => {
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  useImperativeHandle(ref, () => textareaRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => textareaRef.current?.focus(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? (label ? `Focus ${label}` : undefined),
+  })
+
   const length = typeof value === 'string' ? value.length : 0
   const showFooter = message || count !== undefined
 
@@ -35,15 +51,20 @@ export const Textarea = ({
           {label}
         </StyledLabel>
       )}
-      <StyledTextarea
-        {...rest}
-        ref={ref}
-        rows={rows}
-        value={value}
-        disabled={disabled}
-        $variant={variant}
-        className={css('textarea', classnames?.textarea)}
-      />
+      <StyledTextareaField>
+        <StyledTextarea
+          {...rest}
+          ref={textareaRef}
+          aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
+          rows={rows}
+          value={value}
+          disabled={disabled}
+          $disabled={Boolean(disabled)}
+          $variant={variant}
+          className={css('textarea', classnames?.textarea)}
+        />
+        <StyledTextareaHint hotkey={hotkeyState} reveal="field" />
+      </StyledTextareaField>
       {showFooter && (
         <StyledFooter>
           {message && (

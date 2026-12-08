@@ -1,25 +1,28 @@
 # Installation
 
+Upgrading from 1.x? See [Migrating to 2.0](/guide/migration-v2).
+
 ## Requirements
 
 - Node.js >= 22.0.0
 - React >= 19.0.0
 - @emotion/react >= 11.0.0
+- @emotion/styled >= 11.0.0
 
 ## Package Manager
 
 ::: code-group
 
 ```bash [pnpm]
-pnpm add @vacano/ui @emotion/react
+pnpm add @vacano/ui @emotion/react @emotion/styled
 ```
 
 ```bash [npm]
-npm install @vacano/ui @emotion/react
+npm install @vacano/ui @emotion/react @emotion/styled
 ```
 
 ```bash [yarn]
-yarn add @vacano/ui @emotion/react
+yarn add @vacano/ui @emotion/react @emotion/styled
 ```
 
 :::
@@ -28,11 +31,18 @@ yarn add @vacano/ui @emotion/react
 
 Vacano UI requires the following peer dependencies:
 
-| Package | Version |
-|---------|---------|
-| `react` | ^19.0.0 |
-| `react-dom` | ^19.0.0 |
-| `@emotion/react` | ^11.0.0 |
+| Package | Version | Required | Needed for |
+|---------|---------|----------|------------|
+| `react` | ^19.0.0 | Yes | Everything |
+| `react-dom` | ^19.0.0 | Yes | Everything |
+| `@emotion/react` | ^11.0.0 | Yes | Styling, `css` prop |
+| `@emotion/styled` | ^11.0.0 | Yes | Component styles |
+| `react-hook-form` | ^7.0.0 | Optional | `@vacano/ui/form` |
+| `yup` | ^1.0.0 | Optional | `@vacano/ui/validation` |
+
+Emotion, React and the optional peers are never bundled into Vacano UI: your app provides a single copy. That keeps one Emotion cache (so a `CacheProvider` in your app reaches every component, `css` prop included) and lets your bundler pick Emotion's server build, so components render their styles into the HTML during SSR.
+
+`react-hook-form` and `yup` are only needed when you import the entry point that uses them; `@vacano/ui` and `@vacano/ui/lib` work without them.
 
 ## Setup
 
@@ -71,7 +81,27 @@ function App() {
 }
 ```
 
-### 3. TypeScript Configuration
+### 3. Hotkeys (optional)
+
+Hotkeys work without setup. Add `HotkeysProvider` to let users turn every shortcut off or to change how hints are shown:
+
+```tsx
+import { HotkeysProvider } from '@vacano/ui/lib'
+
+function App() {
+  const [shortcuts, setShortcuts] = useState(true)
+
+  return (
+    <HotkeysProvider enabled={shortcuts} onEnabledChange={setShortcuts} hints="hover">
+      {/* Your app content */}
+    </HotkeysProvider>
+  )
+}
+```
+
+See [Hotkeys](/lib/hotkeys).
+
+### 4. TypeScript Configuration
 
 For optimal TypeScript support, ensure your `tsconfig.json` includes:
 
@@ -92,10 +122,16 @@ For optimal TypeScript support, ensure your `tsconfig.json` includes:
 import { Button, Input, Card, Modal } from '@vacano/ui'
 
 // Import icons
-import { IconSearch, IconUser } from '@vacano/ui/icons'
+import { Search, User } from '@vacano/ui/icons'
 
 // Import utilities
-import { COLORS, BREAKPOINTS, useKeyBinding } from '@vacano/ui/lib'
+import { COLORS, BREAKPOINTS, useHotkey } from '@vacano/ui/lib'
+
+// Form wrappers (needs react-hook-form)
+import { FormInput } from '@vacano/ui/form'
+
+// Yup schema factories (needs yup)
+import { validation } from '@vacano/ui/validation'
 ```
 
 ## Bundle Size
@@ -112,13 +148,13 @@ import { Button } from '@vacano/ui'
 Vacano UI includes 1800+ Lucide icons as React components:
 
 ```tsx
-import { IconCheck, IconX, IconPlus, IconMinus } from '@vacano/ui/icons'
+import { Check, X, Plus, Minus } from '@vacano/ui/icons'
 
 function Controls() {
   return (
     <div>
-      <IconCheck size={24} color="green" />
-      <IconX size={24} color="red" />
+      <Check size={24} color="green" />
+      <X size={24} color="red" />
     </div>
   )
 }

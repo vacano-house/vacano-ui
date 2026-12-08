@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 
 import { getToggleVariantProps } from './helpers'
 import { ToggleVariant } from './types'
+import { controlFocusRing } from '../shared/field'
 
 type StyledContainerProps = {
   $disabled: boolean
@@ -10,6 +11,7 @@ type StyledContainerProps = {
 
 type StyledTrackProps = {
   $checked: boolean
+  $disabled: boolean
   $variant: ToggleVariant
 }
 
@@ -56,6 +58,17 @@ export const StyledTrack = styled.span<StyledTrackProps>`
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease;
+
+  label:hover > & {
+    background-color: ${(props) =>
+      props.$disabled || props.$checked
+        ? undefined
+        : getToggleVariantProps(props.$variant).track.backgroundHover};
+  }
+
+  input:focus-visible + & {
+    ${(props) => controlFocusRing(props.$variant)}
+  }
 `
 
 export const StyledThumb = styled.span<StyledThumbProps>`

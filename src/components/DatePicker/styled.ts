@@ -5,11 +5,11 @@ import {
   CALENDAR_GAP,
   CALENDAR_PADDING,
   DATE_PICKER_SIZE_PROPS,
-  DATE_PICKER_VARIANT_PROPS,
 } from './constants'
 import { DatePickerPosition, DatePickerVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { DROPDOWN_SURFACE, fieldBoxStyles, getFieldTokens } from '../shared/field'
 import { alpha, COLORS, VacanoComponentSize, Z_INDEX } from '../../lib'
 
 export const StyledContainer = styled.div<{ $fullWidth: boolean }>`
@@ -51,19 +51,16 @@ export const StyledTrigger = styled.button<{
   border-radius: ${({ $size }) => DATE_PICKER_SIZE_PROPS[$size].radius};
   color: ${({ $variant, $disabled, $hasValue }) =>
     $hasValue
-      ? DATE_PICKER_VARIANT_PROPS[$variant].color[$disabled ? 'disabled' : 'static']
-      : DATE_PICKER_VARIANT_PROPS[$variant].placeholder[$disabled ? 'disabled' : 'static']};
-  border: 1px solid
-    ${({ $variant, $disabled }) =>
-      DATE_PICKER_VARIANT_PROPS[$variant].border[$disabled ? 'disabled' : 'static']};
-  background-color: ${({ $variant, $disabled }) =>
-    DATE_PICKER_VARIANT_PROPS[$variant].background[$disabled ? 'disabled' : 'static']};
+      ? getFieldTokens($variant).color[$disabled ? 'disabled' : 'static']
+      : getFieldTokens($variant).placeholder[$disabled ? 'disabled' : 'static']};
 
-  ${({ $open, $variant }) =>
-    $open &&
-    `
-    outline: 2px solid ${DATE_PICKER_VARIANT_PROPS[$variant].focus};
-  `}
+  ${({ $variant, $disabled, $open }) =>
+    fieldBoxStyles({
+      tone: $variant,
+      disabled: $disabled,
+      focusSelector: '&:focus-visible',
+      active: $open,
+    })}
 `
 
 export const StyledTriggerText = styled.span`
@@ -83,10 +80,7 @@ export const StyledTriggerIcon = styled.span<{ $open: boolean }>`
 `
 
 const calendarStyles = `
-  background-color: ${COLORS.white};
-  border: 1px solid ${alpha(COLORS.black, 15)};
-  border-radius: 12px;
-  box-shadow: 0 4px 16px ${alpha(COLORS.black, 12)};
+  ${DROPDOWN_SURFACE}
   padding: ${CALENDAR_PADDING}px;
 `
 

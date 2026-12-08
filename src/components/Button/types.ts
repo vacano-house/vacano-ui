@@ -1,11 +1,15 @@
 import type { HTMLAttributes, ReactNode } from 'react'
 
-import { KeyboardEventKey, VacanoComponentProps, VacanoComponentSize } from '../../lib'
+import {
+  HotkeyComponentOptions,
+  HotkeyKeys,
+  VacanoComponentProps,
+  VacanoComponentSize,
+} from '../../lib'
 
 export type ButtonClassNames = {
   label?: string
   icon?: string
-  binding?: string
 }
 
 export type ButtonType = 'button' | 'submit' | 'reset' | 'link'
@@ -24,7 +28,10 @@ export type ButtonProps = VacanoComponentProps<HTMLButtonElement, ButtonClassNam
     disabled?: boolean
     fullWidth?: boolean
     icon?: ReactNode
-    keyBindings?: KeyboardEventKey[]
+    /** Key combination that clicks the button, e.g. `['Mod', 'S']`. Inactive while disabled or loading */
+    hotkey?: HotkeyKeys
+    /** Extra hotkey options; `description` defaults to the button label */
+    hotkeyOptions?: HotkeyComponentOptions
     loading?: boolean
     size?: VacanoComponentSize
     type?: ButtonType

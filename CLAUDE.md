@@ -25,12 +25,15 @@ Pre-commit hooks (Husky + lint-staged) auto-run ESLint and Prettier on staged `s
 
 ## Architecture
 
-### Four entry points
+### Five entry points
 
 - `@vacano/ui` — all components (`src/index.ts`)
 - `@vacano/ui/icons` — Lucide icon wrappers (`src/icons/Lucide/index.ts`)
 - `@vacano/ui/lib` — types, constants, hooks, utilities (`src/lib/index.ts`)
 - `@vacano/ui/form` — react-hook-form wrappers (`src/form/index.ts`)
+- `@vacano/ui/validation` — yup schema factories (`src/validation.ts`); a separate entry so `yup` stays an optional peer
+
+Every `dependencies` and `peerDependencies` package stays external, subpath imports included (`vite.config.ts` builds the regex list from `package.json`). Emotion (`@emotion/react`, `@emotion/styled`) must never be bundled: a bundled copy breaks SSR styles and the app's `CacheProvider`. Never import `yup` or `react-hook-form` from code reachable by the `index` / `lib` entries.
 
 ### Component file structure
 

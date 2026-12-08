@@ -10,7 +10,7 @@ import { Button } from '../Button'
 import { Input, InputProps } from '../Input'
 import { Select } from '../Select'
 import { FormInput } from '../../form'
-import { validation } from '../../lib'
+import { validation } from '../../validation'
 
 const meta: Meta<typeof FieldRow> = {
   title: 'components/FieldRow',

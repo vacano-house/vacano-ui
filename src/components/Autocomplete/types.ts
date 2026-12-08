@@ -1,6 +1,11 @@
 import type { InputHTMLAttributes } from 'react'
 
-import { VacanoComponentProps, VacanoComponentSize } from '../../lib'
+import {
+  HotkeyComponentOptions,
+  HotkeyKeys,
+  VacanoComponentProps,
+  VacanoComponentSize,
+} from '../../lib'
 
 export type AutocompleteClassNames = {
   input?: string
@@ -33,6 +38,10 @@ export type AutocompleteProps = VacanoComponentProps<HTMLInputElement, Autocompl
     label?: string
     size?: VacanoComponentSize
     variant?: AutocompleteVariant
+    /** Key combination that focuses the input */
+    hotkey?: HotkeyKeys
+    /** Extra hotkey options; `description` defaults to "Focus {label}" */
+    hotkeyOptions?: HotkeyComponentOptions
     noResultsMessage?: string
     message?: string
     portalRenderNode?: HTMLElement | null

@@ -139,6 +139,28 @@ For use inside containers with `overflow: hidden`:
 />
 ```
 
+## Hotkey
+
+`hotkey` focuses the tag input. Single-key hotkeys such as `['L']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Tags label="Labels" value={labels} onChange={setLabels} hotkey={['L']} />
+```
+
+The hint sits after the tags on hover and hides while the input is focused. The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo while the inner input has focus |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -149,6 +171,8 @@ For use inside containers with `overflow: hidden`:
 | `label` | `string` | - | Label text |
 | `placeholder` | `string` | `'Add tag...'` | Input placeholder |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that focuses the tag input, e.g. `['L']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Focus {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable input |
 | `message` | `string` | - | Message text below input (error, hint) |
 | `freeSolo` | `boolean` | `true` | Allow creating custom tags not in the options list |
@@ -182,6 +206,7 @@ type TagsOption = {
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [MultiSelect](/components/multi-select) - Multiple selection with modal picker
 - [Chip](/components/chip) - Individual tag/label display
 - [Autocomplete](/components/autocomplete) - Search input with suggestions

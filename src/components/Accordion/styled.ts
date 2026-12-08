@@ -1,6 +1,7 @@
 import styled from '@emotion/styled'
 
 import { type AccordionVariant } from './types'
+import { controlFocusRing } from '../shared/field'
 import { COLORS } from '../../lib'
 
 type StyledContainerProps = {
@@ -63,6 +64,11 @@ export const StyledTrigger = styled.button<StyledTriggerProps>`
 
   &:hover {
     color: ${COLORS.black};
+  }
+
+  &:focus-visible {
+    ${controlFocusRing()}
+    outline-offset: -2px;
   }
 `
 

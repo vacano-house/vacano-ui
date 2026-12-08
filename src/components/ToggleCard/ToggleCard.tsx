@@ -1,3 +1,5 @@
+import { useImperativeHandle, useRef } from 'react'
+
 import {
   StyledContainer,
   StyledContent,
@@ -6,8 +8,9 @@ import {
   StyledLabel,
 } from './styled'
 import { ToggleCardProps } from './types'
+import { HotkeyHint } from '../shared/hotkey'
 import { Toggle } from '../Toggle'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('toggle-card')
 
@@ -17,6 +20,8 @@ export const ToggleCard = ({
   classnames,
   description,
   disabled,
+  hotkey,
+  hotkeyOptions,
   fullWidth = false,
   label,
   onChange,
@@ -24,6 +29,16 @@ export const ToggleCard = ({
   variant = 'normal',
   ...rest
 }: ToggleCardProps) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useImperativeHandle(ref, () => inputRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.click(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? label,
+  })
+
   return (
     <StyledContainer
       className={css('container', className)}
@@ -35,7 +50,8 @@ export const ToggleCard = ({
     >
       <StyledInput
         {...rest}
-        ref={ref}
+        ref={inputRef}
+        aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
         type="checkbox"
         checked={checked}
         disabled={disabled}
@@ -54,6 +70,7 @@ export const ToggleCard = ({
           </StyledDescription>
         )}
       </StyledContent>
+      <HotkeyHint hotkey={hotkeyState} reveal="host" />
       <Toggle
         className={classnames?.toggle}
         checked={checked}

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 import { DEFAULT_CONFIRM_LABEL, DEFAULT_DISCARD_LABEL } from './constants'
 import { StyledActions, StyledContainer, StyledDescription, StyledLabel } from './styled'
@@ -49,26 +49,27 @@ export const NotifyConfirmationBar = ({ confirmation, onDone }: NotifyConfirmati
     exit(onDiscard)
   }, [exit, isLoading, onDiscard])
 
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !isLoading) {
-        handleDiscard()
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [handleDiscard, isLoading])
-
   return (
     <StyledContainer $isExiting={isExiting}>
       <StyledLabel>{label}</StyledLabel>
       <StyledDescription>{description}</StyledDescription>
       <StyledActions>
-        <Button variant="transparent" size="compact" onClick={handleDiscard} disabled={isLoading}>
+        <Button
+          variant="transparent"
+          size="compact"
+          onClick={handleDiscard}
+          disabled={isLoading}
+          hotkey={['Escape']}
+        >
           {discardLabel}
         </Button>
-        <Button variant="system" size="compact" onClick={handleConfirm} loading={isLoading}>
+        <Button
+          variant="system"
+          size="compact"
+          onClick={handleConfirm}
+          loading={isLoading}
+          hotkey={['Mod', 'Enter']}
+        >
           {confirmLabel}
         </Button>
       </StyledActions>

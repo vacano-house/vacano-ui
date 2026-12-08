@@ -14,7 +14,8 @@ import {
 } from './styled'
 import { TagsProps } from './types'
 import { Chip } from '../Chip'
-import { newClassNameGetter } from '../../lib'
+import { HotkeyHint } from '../shared/hotkey'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('tags')
 
@@ -33,6 +34,8 @@ export const Tags = ({
   disabled = false,
   emptyMessage = 'No options',
   freeSolo = true,
+  hotkey,
+  hotkeyOptions,
   label,
   message,
   onChange,
@@ -48,6 +51,12 @@ export const Tags = ({
   const triggerRef = useRef<HTMLDivElement>(null)
   const dropdownRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.focus(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? (label ? `Focus ${label}` : undefined),
+  })
   const [inputValue, setInputValue] = useState('')
   const [isFocused, setIsFocused] = useState(false)
   const [dropdownPosition, setDropdownPosition] = useState<'bottom' | 'top'>('bottom')
@@ -165,14 +174,14 @@ export const Tags = ({
           ref={triggerRef}
           $variant={variant}
           $disabled={disabled}
-          $focused={isFocused}
+          $hasChips={value.length > 0}
           onClick={handleContainerClick}
           className={css('trigger', classnames?.trigger)}
         >
           {value.map((tag) => (
             <Chip
               key={tag}
-              variant={variant === 'error' ? 'red' : 'gray'}
+              variant="gray"
               deletable={!disabled}
               onDelete={() => handleRemove(tag)}
               className={css('chip', classnames?.chip)}
@@ -192,8 +201,10 @@ export const Tags = ({
             disabled={disabled}
             $disabled={disabled}
             $variant={variant}
+            aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
             className={css('input', classnames?.input)}
           />
+          <HotkeyHint hotkey={hotkeyState} reveal="field" />
         </StyledTrigger>
 
         {options.length > 0 &&

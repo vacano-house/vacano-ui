@@ -49,7 +49,7 @@ const PlaygroundStory = (args: ModalProps) => {
             <Button
               onClick={() => setOpen(false)}
               variant="transparent"
-              keyBindings={['Escape']}
+              hotkey={['Escape']}
               icon={<X />}
             />
           </div>

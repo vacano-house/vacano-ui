@@ -55,6 +55,22 @@ const [enabled, setEnabled] = useState(false)
 <Toggle disabled checked={false} onChange={() => {}} label="Disabled off" />
 ```
 
+## Hotkey
+
+`hotkey` toggles the switch (fires `onChange` like a click). The hint appears after the label on hover and on keyboard focus. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Toggle label="Notify" checked={notify} onChange={(e) => setNotify(e.target.checked)} hotkey={['W']} />
+```
+
+## States
+
+| State | Appearance |
+|---|---|
+| Hover | Unchecked track darkens |
+| Keyboard focus | 2px steel-blue ring with a 2px offset around the track (red for `variant="error"`), shown only for keyboard navigation (`:focus-visible`) |
+| Disabled | Reduced opacity, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -63,6 +79,8 @@ const [enabled, setEnabled] = useState(false)
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | **required** | Change handler |
 | `label` | `ReactNode` | - | Label content (text or any renderable node) |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that toggles the switch. Inactive while `disabled` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable toggle |
 | `className` | `string` | - | CSS class name for the root element |
 | `classnames` | `ToggleClassNames` | - | Custom class names for inner elements |

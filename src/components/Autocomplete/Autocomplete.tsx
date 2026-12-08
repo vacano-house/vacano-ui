@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import { createPortal } from 'react-dom'
 
 import {
@@ -16,8 +23,9 @@ import {
   StyledSpinnerWrapper,
 } from './styled'
 import type { AutocompleteProps, AutocompleteSuggestion } from './types'
+import { OverlayHotkeyHint as AutocompleteHint } from '../shared/hotkey'
 import { Spinner } from '../Spinner'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('autocomplete')
 
@@ -34,6 +42,8 @@ export const Autocomplete = ({
   classnames,
   disabled,
   fullWidth,
+  hotkey,
+  hotkeyOptions,
   label,
   ref,
   message,
@@ -60,6 +70,15 @@ export const Autocomplete = ({
   })
 
   const containerRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useImperativeHandle(ref, () => inputRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.focus(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? (label ? `Focus ${label}` : undefined),
+  })
   const dropdownRef = useRef<HTMLDivElement>(null)
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
@@ -254,17 +273,20 @@ export const Autocomplete = ({
       <StyledInputWrapper>
         <StyledInput
           {...rest}
-          ref={ref}
+          ref={inputRef}
+          aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
           type="text"
           value={inputValue}
           onChange={handleInputChange}
           onBlur={handleBlur}
           onFocus={handleFocus}
           disabled={disabled}
+          $disabled={Boolean(disabled)}
           $size={size}
           $variant={variant}
           className={css('input', classnames?.input)}
         />
+        {!isLoading && <AutocompleteHint hotkey={hotkeyState} size={size} reveal="field" />}
         {isLoading && (
           <StyledSpinnerWrapper>
             <Spinner size="xs" />

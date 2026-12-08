@@ -1,6 +1,6 @@
 import type { ChangeEventHandler, InputHTMLAttributes } from 'react'
 
-import { VacanoComponentProps } from '../../lib'
+import { HotkeyComponentOptions, HotkeyKeys, VacanoComponentProps } from '../../lib'
 
 export type CheckboxCardVariant = 'normal' | 'error'
 
@@ -19,4 +19,8 @@ export type CheckboxCardProps = VacanoComponentProps<HTMLInputElement, CheckboxC
     description?: string
     fullWidth?: boolean
     variant?: CheckboxCardVariant
+    /** Key combination that toggles the control */
+    hotkey?: HotkeyKeys
+    /** Extra hotkey options; `description` defaults to the label */
+    hotkeyOptions?: HotkeyComponentOptions
   }

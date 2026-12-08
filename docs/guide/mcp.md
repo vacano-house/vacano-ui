@@ -87,4 +87,6 @@ Once connected, your AI assistant will automatically have access to Vacano UI do
 - Generate components with the correct props and patterns
 - Look up available props, variants, and sizes for any component
 - Write forms, layouts, and common UI patterns using the library
-- Use the correct imports from `@vacano/ui`, `@vacano/ui/icons`, and `@vacano/ui/lib`
+- Use the correct imports from `@vacano/ui`, `@vacano/ui/icons`, `@vacano/ui/lib`, `@vacano/ui/form` and `@vacano/ui/validation`
+- Add keyboard shortcuts with the `hotkey` prop, `useHotkey` and `HotkeysProvider`
+- Upgrade a project from 1.x with the [migration guide](/guide/migration-v2)

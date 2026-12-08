@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { VacanoComponentProps } from '../../lib'
+import { HotkeyComponentOptions, HotkeyKeys, VacanoComponentProps } from '../../lib'
 
 export type MultiSelectOption = {
   value: string
@@ -29,6 +29,10 @@ export type MultiSelectProps = VacanoComponentProps<HTMLDivElement, MultiSelectC
   label?: string
   placeholder?: string
   variant?: MultiSelectVariant
+  /** Key combination that opens the picker */
+  hotkey?: HotkeyKeys
+  /** Extra hotkey options; `description` defaults to "Open {label}" */
+  hotkeyOptions?: HotkeyComponentOptions
   disabled?: boolean
   maxVisible?: number
   emptyMessage?: ReactNode

@@ -1,4 +1,5 @@
 import { ToggleCardVariant } from './types'
+import { FIELD_TOKENS } from '../shared/field'
 import { alpha, COLORS, VacanoInteractiveElementState } from '../../lib'
 
 type ToggleCardVariantProps = {
@@ -13,10 +14,10 @@ type ToggleCardVariantProps = {
 export const TOGGLE_CARD_VARIANT_PROPS: Record<ToggleCardVariant, ToggleCardVariantProps> = {
   normal: {
     border: {
-      static: alpha(COLORS['black'], 20),
-      hover: alpha(COLORS['black'], 40),
-      active: alpha(COLORS['black'], 40),
-      disabled: alpha(COLORS['black'], 10),
+      static: FIELD_TOKENS.normal.border.static,
+      hover: FIELD_TOKENS.normal.border.hover,
+      active: FIELD_TOKENS.normal.border.hover,
+      disabled: FIELD_TOKENS.normal.border.disabled,
     },
     borderChecked: COLORS['black'],
     background: {
@@ -41,10 +42,10 @@ export const TOGGLE_CARD_VARIANT_PROPS: Record<ToggleCardVariant, ToggleCardVari
   },
   error: {
     border: {
-      static: COLORS['red'],
-      hover: COLORS['red'],
-      active: COLORS['red'],
-      disabled: alpha(COLORS['red'], 30),
+      static: FIELD_TOKENS.error.border.static,
+      hover: FIELD_TOKENS.error.border.hover,
+      active: FIELD_TOKENS.error.border.hover,
+      disabled: FIELD_TOKENS.error.border.disabled,
     },
     borderChecked: COLORS['red'],
     background: {

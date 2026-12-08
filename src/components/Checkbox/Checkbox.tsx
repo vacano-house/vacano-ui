@@ -1,7 +1,10 @@
+import { useImperativeHandle, useRef } from 'react'
+
 import { StyledBox, StyledContainer, StyledIcon, StyledInput, StyledLabel } from './styled'
 import { CheckboxProps } from './types'
+import { HotkeyHint } from '../shared/hotkey'
 import { Check, Minus } from '../../icons/Lucide'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('checkbox')
 
@@ -10,6 +13,8 @@ export const Checkbox = ({
   className,
   classnames,
   disabled,
+  hotkey,
+  hotkeyOptions,
   indeterminate = false,
   label,
   onChange,
@@ -17,6 +22,16 @@ export const Checkbox = ({
   variant = 'normal',
   ...rest
 }: CheckboxProps) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  useImperativeHandle(ref, () => inputRef.current!, [])
+
+  const hotkeyState = useHotkey(hotkey, () => inputRef.current?.click(), {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? (typeof label === 'string' ? label : undefined),
+  })
+
   return (
     <StyledContainer
       className={css('container', className)}
@@ -25,7 +40,8 @@ export const Checkbox = ({
     >
       <StyledInput
         {...rest}
-        ref={ref}
+        ref={inputRef}
+        aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
         type="checkbox"
         className={css('input', classnames?.input)}
         checked={checked}
@@ -35,6 +51,7 @@ export const Checkbox = ({
       <StyledBox
         className={css('box', classnames?.box)}
         $checked={checked}
+        $disabled={Boolean(disabled)}
         $indeterminate={indeterminate}
         $variant={variant}
       >
@@ -51,6 +68,7 @@ export const Checkbox = ({
           {label}
         </StyledLabel>
       )}
+      <HotkeyHint hotkey={hotkeyState} reveal="host" />
     </StyledContainer>
   )
 }

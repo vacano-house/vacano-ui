@@ -3,6 +3,7 @@ import styled from '@emotion/styled'
 import { AutocompleteVariant } from './types'
 import { FieldLabel } from '../FieldLabel'
 import { FieldMessage } from '../FieldMessage'
+import { DROPDOWN_ITEM, DROPDOWN_SURFACE, fieldBoxStyles, getFieldTokens } from '../shared/field'
 import { alpha, COLORS, VacanoComponentSize, Z_INDEX } from '../../lib'
 
 const SIZE_PROPS: Record<VacanoComponentSize, { height: string; padding: string; radius: string }> =
@@ -18,56 +19,6 @@ const SIZE_PROPS: Record<VacanoComponentSize, { height: string; padding: string;
       radius: '16px',
     },
   }
-
-const VARIANT_PROPS: Record<
-  AutocompleteVariant,
-  {
-    border: { static: string; disabled: string }
-    background: { static: string; disabled: string }
-    color: { static: string; disabled: string }
-    placeholder: { static: string; disabled: string }
-    focus: string
-  }
-> = {
-  normal: {
-    background: {
-      static: alpha(COLORS['black'], 2),
-      disabled: alpha(COLORS['black'], 10),
-    },
-    border: {
-      static: alpha(COLORS['black'], 60),
-      disabled: alpha(COLORS['black'], 10),
-    },
-    color: {
-      static: COLORS['black'],
-      disabled: alpha(COLORS['black'], 65),
-    },
-    placeholder: {
-      static: alpha(COLORS['black'], 40),
-      disabled: alpha(COLORS['black'], 65),
-    },
-    focus: alpha(COLORS['iron-grey'], 30),
-  },
-  error: {
-    background: {
-      static: alpha(COLORS['red'], 2),
-      disabled: alpha(COLORS['red'], 10),
-    },
-    border: {
-      static: alpha(COLORS['red'], 60),
-      disabled: alpha(COLORS['red'], 10),
-    },
-    color: {
-      static: COLORS['red'],
-      disabled: alpha(COLORS['red'], 65),
-    },
-    placeholder: {
-      static: alpha(COLORS['red'], 40),
-      disabled: alpha(COLORS['red'], 65),
-    },
-    focus: alpha(COLORS['red'], 30),
-  },
-}
 
 export const StyledContainer = styled.div<{ $fullWidth: boolean }>`
   position: relative;
@@ -93,6 +44,7 @@ export const StyledInputWrapper = styled.div`
 type StyledInputProps = {
   $size: VacanoComponentSize
   $variant: AutocompleteVariant
+  $disabled: boolean
 }
 
 export const StyledInput = styled.input<StyledInputProps>`
@@ -106,23 +58,25 @@ export const StyledInput = styled.input<StyledInputProps>`
   padding: ${(props) => SIZE_PROPS[props.$size].padding};
   padding-right: 40px;
   border-radius: ${(props) => SIZE_PROPS[props.$size].radius};
+  color: ${(props) => getFieldTokens(props.$variant).color.static};
 
-  color: ${(props) => VARIANT_PROPS[props.$variant].color.static};
-  border: 1px solid ${(props) => VARIANT_PROPS[props.$variant].border.static};
-  background-color: ${(props) => VARIANT_PROPS[props.$variant].background.static};
+  ${(props) =>
+    fieldBoxStyles({
+      tone: props.$variant,
+      disabled: props.$disabled,
+      focusSelector: '&:focus',
+    })}
 
   &::placeholder {
-    color: ${(props) => VARIANT_PROPS[props.$variant].placeholder.static};
+    color: ${(props) => getFieldTokens(props.$variant).placeholder.static};
   }
 
   &:disabled {
     cursor: not-allowed;
-    color: ${(props) => VARIANT_PROPS[props.$variant].color.disabled};
-    background-color: ${(props) => VARIANT_PROPS[props.$variant].background.disabled};
-    border-color: ${(props) => VARIANT_PROPS[props.$variant].border.disabled};
+    color: ${(props) => getFieldTokens(props.$variant).color.disabled};
 
     &::placeholder {
-      color: ${(props) => VARIANT_PROPS[props.$variant].placeholder.disabled};
+      color: ${(props) => getFieldTokens(props.$variant).placeholder.disabled};
     }
   }
 `
@@ -138,12 +92,12 @@ export const StyledSpinnerWrapper = styled.div`
 `
 
 const dropdownStyles = `
+  display: grid;
+  gap: 2px;
+  padding: 4px;
   max-height: 240px;
   overflow-y: auto;
-  background-color: ${COLORS.white};
-  border: 1px solid ${COLORS.gray};
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  ${DROPDOWN_SURFACE}
   transition:
     opacity 0.15s ease,
     transform 0.15s ease,
@@ -176,27 +130,17 @@ export const StyledItem = styled.div`
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 14px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: ${DROPDOWN_ITEM.radius};
   cursor: pointer;
   font-size: 14px;
   font-weight: 500;
   color: ${COLORS.black};
-  transition: background-color 0.1s ease;
-
-  &:first-of-type {
-    border-radius: 12px 12px 0 0;
-  }
-
-  &:last-of-type {
-    border-radius: 0 0 12px 12px;
-  }
-
-  &:only-child {
-    border-radius: 12px;
-  }
+  transition: background-color 0.15s ease;
 
   &:hover {
-    background-color: ${alpha(COLORS.black, 5)};
+    background-color: ${DROPDOWN_ITEM.hover};
   }
 `
 

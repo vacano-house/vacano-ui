@@ -138,4 +138,4 @@ The component also accepts all standard `HTMLDivElement` attributes (except `cla
 ## Related
 
 - [Dropdown](/components/dropdown) - interactive popup menu triggered by click
-- [KeysBindings](/components/keys-bindings) - display keyboard shortcuts (often shown inside tooltips)
+- [Hotkey](/components/hotkey) - display keyboard shortcuts (often shown inside tooltips)

@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 
 import { getCheckboxVariantProps } from './helpers'
 import { CheckboxVariant } from './types'
+import { controlFocusRing } from '../shared/field'
 
 type StyledContainerProps = {
   $disabled: boolean
@@ -10,6 +11,7 @@ type StyledContainerProps = {
 
 type StyledBoxProps = {
   $checked: boolean
+  $disabled: boolean
   $indeterminate: boolean
   $variant: CheckboxVariant
 }
@@ -60,6 +62,17 @@ export const StyledBox = styled.span<StyledBoxProps>`
     border-color 0.15s ease,
     background-color 0.15s ease,
     box-shadow 0.15s ease;
+
+  label:hover > & {
+    border-color: ${(props) =>
+      props.$disabled || props.$checked || props.$indeterminate
+        ? undefined
+        : getCheckboxVariantProps(props.$variant).box.borderHover};
+  }
+
+  input:focus-visible + & {
+    ${(props) => controlFocusRing(props.$variant)}
+  }
 `
 
 export const StyledIcon = styled.span<StyledIconProps>`

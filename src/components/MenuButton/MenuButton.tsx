@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react'
 
 import { StyledButton, StyledLine, StyledLines } from './styled'
 import { type MenuButtonProps } from './types'
-import { newClassNameGetter } from '../../lib'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('menu-button')
 
@@ -11,6 +11,8 @@ export const MenuButton = ({
   classnames,
   defaultOpen = false,
   disabled = false,
+  hotkey,
+  hotkeyOptions,
   onOpenChange,
   open: controlledOpen,
   ref,
@@ -33,6 +35,12 @@ export const MenuButton = ({
     onOpenChange?.(next)
   }, [disabled, isOpen, isControlled, onOpenChange])
 
+  const hotkeyState = useHotkey(hotkey, handleClick, {
+    ...hotkeyOptions,
+    enabled: !disabled,
+    description: hotkeyOptions?.description ?? 'Toggle menu',
+  })
+
   return (
     <StyledButton
       {...rest}
@@ -41,6 +49,7 @@ export const MenuButton = ({
       disabled={disabled}
       aria-label={isOpen ? 'Close menu' : 'Open menu'}
       aria-expanded={isOpen}
+      aria-keyshortcuts={rest['aria-keyshortcuts'] ?? hotkeyState.ariaKeyShortcuts}
       className={css('container', className)}
       $size={size}
       $disabled={disabled}

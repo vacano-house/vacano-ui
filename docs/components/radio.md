@@ -50,6 +50,22 @@ const [selected, setSelected] = useState('option1')
 <Radio disabled checked={false} onChange={() => {}} label="Disabled unchecked" />
 ```
 
+## Hotkey
+
+`hotkey` selects the radio (fires `onChange` like a click). The hint appears after the label on hover and on keyboard focus. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Radio label="Express" checked={value === 'express'} onChange={() => setValue('express')} hotkey={['E']} />
+```
+
+## States
+
+| State | Appearance |
+|---|---|
+| Hover | Unchecked circle border darkens |
+| Keyboard focus | 2px steel-blue ring with a 2px offset around the circle (red for `variant="error"`), shown only for keyboard navigation (`:focus-visible`) |
+| Disabled | Reduced opacity, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -58,6 +74,8 @@ const [selected, setSelected] = useState('option1')
 | `onChange` | `ChangeEventHandler<HTMLInputElement>` | **required** | Change handler |
 | `label` | `ReactNode` | - | Label content (text or any renderable node) |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that selects the radio. Inactive while `disabled` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable radio |
 | `name` | `string` | - | Input name for grouping |
 | `className` | `string` | - | CSS class name for the root element |

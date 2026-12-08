@@ -106,7 +106,9 @@ The internal `NotifyConfirmationBar` component uses these CSS class name keys:
 
 ## Behavior
 
-- **Escape** -- Discard and hide
+- **Escape** -- Discard and hide (the Discard button shows the Esc hint on hover)
+- **⌘ / Ctrl + Enter** -- Confirm
+- The bar does not block the page: page hotkeys keep working while it is shown
 - **Loading** -- If `onConfirm` returns Promise, shows spinner and disables Discard
 - Only one notification can be shown at a time
 

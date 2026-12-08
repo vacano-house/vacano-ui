@@ -2,6 +2,7 @@ import styled from '@emotion/styled'
 
 import { getToggleCardVariantProps } from './helpers'
 import { ToggleCardVariant } from './types'
+import { controlFocusRing, FIELD_SHADOW } from '../shared/field'
 
 type StyledContainerProps = {
   $checked: boolean
@@ -21,6 +22,8 @@ type StyledDescriptionProps = {
 export const StyledContainer = styled.label<StyledContainerProps>`
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-auto-flow: column;
+  grid-auto-columns: auto;
   align-items: start;
   gap: 8px;
   padding: 12px;
@@ -37,13 +40,18 @@ export const StyledContainer = styled.label<StyledContainerProps>`
       if (props.$checked) return variantProps.borderChecked
       return variantProps.border.static
     }};
-  border-radius: 12px;
+  border-radius: 16px;
   cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
+  box-shadow: ${(props) => (props.$disabled ? 'none' : FIELD_SHADOW)};
   transition:
     border-color 0.15s ease,
     background-color 0.15s ease;
   width: ${(props) => (props.$fullWidth ? '100%' : 'fit-content')};
   min-width: 0;
+
+  &:has(> input:focus-visible) {
+    ${(props) => controlFocusRing(props.$variant)}
+  }
 
   &:hover:not([data-disabled='true']) {
     border-color: ${(props) => {

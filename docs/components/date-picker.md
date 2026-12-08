@@ -120,6 +120,28 @@ const [open, setOpen] = useState(false)
 />
 ```
 
+## Hotkey
+
+`hotkey` opens the calendar. Single-key hotkeys such as `['D']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<DatePicker label="Due date" value={date} onChange={setDate} hotkey={['D']} />
+```
+
+The hint sits before the chevron on hover. The open calendar is a [hotkey layer](/lib/hotkeys#layers): Escape closes it without triggering page shortcuts. The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo on keyboard focus and while the calendar is open |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -137,6 +159,8 @@ const [open, setOpen] = useState(false)
 | `message` | `string` | - | Message text below picker (error, hint) |
 | `size` | `'compact' \| 'default'` | `'default'` | Input size |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that opens the calendar, e.g. `['D']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Open {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable picker |
 | `fullWidth` | `boolean` | `false` | Full width mode |
 | `open` | `boolean` | - | Controlled open state |
@@ -160,4 +184,5 @@ const [open, setOpen] = useState(false)
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [Input](/components/input) - Basic text input

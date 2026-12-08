@@ -109,7 +109,9 @@ show(
 
 ## Behavior
 
-- **Escape** — Cancel and hide
+- **Escape** — Cancel and hide (the Cancel button shows the Esc hint on hover)
+- **⌘ / Ctrl + Enter** — Confirm
+- **Hotkey layer** — while shown, page hotkeys are suspended (see [Hotkeys](/lib/hotkeys#layers))
 - **Loading** — If `onConfirm` returns Promise, shows spinner and disables Cancel
 - Only one confirmation can be shown at a time
 

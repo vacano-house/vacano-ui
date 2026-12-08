@@ -63,6 +63,22 @@ const [selected, setSelected] = useState('basic')
 <RadioCard disabled checked={true} onChange={() => {}} label="Disabled" />
 ```
 
+## Hotkey
+
+`hotkey` selects the card (fires `onChange` like a click). The hint appears at the right edge of the card on hover and on keyboard focus. Single-key hotkeys do not fire while the user types in a text field. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<RadioCard label="Pro plan" checked={plan === 'pro'} onChange={() => setPlan('pro')} hotkey={['2']} />
+```
+
+## States
+
+| State | Appearance |
+|---|---|
+| Hover | Border darkens |
+| Keyboard focus | 2px steel-blue ring with a 2px offset around the card (red for `variant="error"`), shown only for keyboard navigation (`:focus-visible`) |
+| Disabled | Reduced opacity, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -73,6 +89,8 @@ const [selected, setSelected] = useState('basic')
 | `description` | `string` | - | Description text |
 | `fullWidth` | `boolean` | `false` | Full width card |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that selects the card. Inactive while `disabled` |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to the label) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `disabled` | `boolean` | `false` | Disable card |
 | `name` | `string` | - | Input name for grouping |
 | `className` | `string` | - | CSS class for root element |

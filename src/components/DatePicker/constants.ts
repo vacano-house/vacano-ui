@@ -1,5 +1,4 @@
-import { DatePickerVariant } from './types'
-import { alpha, COLORS, VacanoComponentSize, VacanoInteractiveElementState } from '../../lib'
+import { VacanoComponentSize } from '../../lib'
 
 export const DATE_PICKER_SIZE_PROPS: Record<
   VacanoComponentSize,
@@ -21,56 +20,6 @@ export const DATE_PICKER_SIZE_PROPS: Record<
     padding: '0 14px',
     radius: '16px',
     iconSize: 20,
-  },
-}
-
-export const DATE_PICKER_VARIANT_PROPS: Record<
-  DatePickerVariant,
-  {
-    border: VacanoInteractiveElementState
-    background: VacanoInteractiveElementState
-    color: VacanoInteractiveElementState
-    placeholder: VacanoInteractiveElementState
-    focus: string
-  }
-> = {
-  normal: {
-    background: {
-      static: alpha(COLORS['black'], 2),
-      disabled: alpha(COLORS['black'], 10),
-    },
-    border: {
-      static: alpha(COLORS['black'], 60),
-      disabled: alpha(COLORS['black'], 10),
-    },
-    color: {
-      static: COLORS['black'],
-      disabled: alpha(COLORS['black'], 65),
-    },
-    placeholder: {
-      static: alpha(COLORS['black'], 40),
-      disabled: alpha(COLORS['black'], 65),
-    },
-    focus: alpha(COLORS['iron-grey'], 30),
-  },
-  error: {
-    background: {
-      static: alpha(COLORS['red'], 2),
-      disabled: alpha(COLORS['red'], 10),
-    },
-    border: {
-      static: alpha(COLORS['red'], 60),
-      disabled: alpha(COLORS['red'], 10),
-    },
-    color: {
-      static: COLORS['red'],
-      disabled: alpha(COLORS['red'], 65),
-    },
-    placeholder: {
-      static: alpha(COLORS['red'], 40),
-      disabled: alpha(COLORS['red'], 65),
-    },
-    focus: alpha(COLORS['red'], 30),
   },
 }
 

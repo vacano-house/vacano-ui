@@ -5,7 +5,7 @@ import * as yup from 'yup'
 
 import { FormInput } from './FormInput'
 import { Button, FieldRow } from '../../components'
-import { validation } from '../../lib'
+import { validation } from '../../validation'
 
 const meta: Meta<typeof FormInput> = {
   title: 'form/FormInput',

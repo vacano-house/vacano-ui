@@ -144,6 +144,28 @@ The dropdown automatically tracks the input position on scroll and resize when r
 />
 ```
 
+## Hotkey
+
+`hotkey` focuses the input. Single-key hotkeys such as `['/']` do not fire while the user is typing in another field; combos with ⌘ / Ctrl / Alt do. See [Hotkeys](/lib/hotkeys).
+
+```tsx
+<Autocomplete label="City" onSearch={search} hotkey={['Mod', 'K']} />
+```
+
+The hint sits at the right edge on hover (replaced by the spinner while loading) and hides while the input is focused. The hotkey is inactive while `disabled`; `aria-keyshortcuts` is set on the focusable element.
+
+## States
+
+All text-entry fields in the kit (Input, Textarea, Select, DatePicker, Autocomplete, Tags, MultiSelect, OtpCode) share one visual language, so they line up when placed side by side.
+
+| State | Appearance |
+|---|---|
+| Default | White background, light 1px border, subtle shadow |
+| Hover | Border darkens |
+| Focus | Steel-blue border with a soft 3px halo while the input has focus |
+| Error (`variant="error"`) | Red border, red label and message; the entered text keeps the default color |
+| Disabled | Muted background and border, dimmed text, `cursor: not-allowed` |
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -156,6 +178,8 @@ The dropdown automatically tracks the input position on scroll and resize when r
 | `noResultsMessage` | `string` | `'No results found'` | Empty state message |
 | `label` | `string` | - | Label text |
 | `variant` | `'normal' \| 'error'` | `'normal'` | Visual variant |
+| `hotkey` | `HotkeyKeys` (`KeyboardEventKey[]`) | - | Combination that focuses the input, e.g. `['/']`. `Mod` = ⌘ on macOS, Ctrl elsewhere |
+| `hotkeyOptions` | `HotkeyComponentOptions` (`{ description?, group?, allowInInputs? }`) | - | Cheat-sheet description (defaults to `"Focus {label}"`) and group; `allowInInputs` lets single-key hotkeys fire while typing in another field |
 | `size` | `'compact' \| 'default'` | `'default'` | Input size |
 | `fullWidth` | `boolean` | `false` | Full width input |
 | `message` | `string` | - | Message text below input (error, hint) |
@@ -194,6 +218,7 @@ type AutocompleteValue = {
 
 ## Related
 
+- [Hotkeys](/lib/hotkeys) - Keyboard shortcuts, global on/off
 - [Input](/components/input) - Basic text input
 - [Select](/components/select) - Static option selection
 - [Tags](/components/tags) - Tag input with suggestions

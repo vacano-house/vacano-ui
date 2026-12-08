@@ -109,6 +109,10 @@ function MenuDropdown() {
 }
 ```
 
+## Hotkeys
+
+While open, the dropdown content is a [hotkey layer](/lib/hotkeys#layers): Escape closes it and page hotkeys are suspended until it closes. To open it with a shortcut, put `hotkey` on the trigger button: `trigger={<Button hotkey={['Mod', 'J']}>Actions</Button>}`.
+
 ## Props
 
 | Prop | Type | Default | Description |
