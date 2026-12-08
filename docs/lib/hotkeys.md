@@ -170,7 +170,7 @@ useHotkey(
 
 ## Layers
 
-Overlays suspend the page's hotkeys. While a layer is open, only hotkeys registered inside it fire; closing it restores the page. `Modal`, `Drawer`, the `Confirmation` bar and open `Select` / `DatePicker` / `Dropdown` popovers open a layer automatically. Two `Escape` hotkeys (page + modal) therefore never fire together.
+Overlays suspend the page's hotkeys. While a layer is open, only hotkeys registered inside it fire; closing it restores the page. `Modal`, `Drawer`, the `Confirmation` bar and open `Select` / `DatePicker` / `DateInput` / `Dropdown` popovers open a layer automatically. Two `Escape` hotkeys (page + modal) therefore never fire together.
 
 Use `HotkeyLayer` for custom overlays:
 
@@ -226,7 +226,7 @@ Modifiers are sorted in platform order (⌃ ⌥ ⇧ ⌘ / Ctrl Alt Shift Win). S
 | `Button` | Clicks the button (flashes its pressed state); inactive while `disabled` / `loading` | Inside the button: space reserved, label slides aside and keys fade in on hover / keyboard focus |
 | `Tabs` (`TabItem.hotkey`) | Selects the tab | Inside the tab, like Button |
 | `MenuButton` | Toggles the menu | None (square icon button); listed in the cheat sheet |
-| `Input`, `Textarea`, `Autocomplete`, `Tags` | Focuses the field | Right edge of the field on hover, hidden while focused |
+| `Input`, `Textarea`, `Autocomplete`, `Tags`, `DateInput` | Focuses the field | Right edge of the field on hover, hidden while focused |
 | `Select`, `DatePicker`, `MultiSelect` | Opens the options / calendar / picker | Before the chevron / at the right edge |
 | `Checkbox`, `Toggle`, `Radio` | Toggles / selects (fires `onChange`) | After the label |
 | `CheckboxCard`, `ToggleCard`, `RadioCard` | Toggles / selects | Inside the card, at the right |

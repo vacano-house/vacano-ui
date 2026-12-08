@@ -1,192 +1,143 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
+import { useCallback, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
 
-import { DATE_PICKER_SIZE_PROPS } from './constants'
+import { formatDateGo, getDefaultDisplayFormat } from './helpers'
 import {
-  formatDateGo,
-  generateCalendarDays,
-  generateYearRange,
-  getDefaultDisplayFormat,
-  getShortMonthNames,
-  getWeekdayNames,
-  isDayDisabled,
-  isMonthDisabled,
-  isSameDay,
-  isSameMonth,
-  isSameYear,
-  isYearDisabled,
-} from './helpers'
-import {
-  StyledCalendar,
-  StyledCalendarHeader,
-  StyledCalendarTitle,
   StyledContainer,
-  StyledDayCell,
-  StyledDaysGrid,
-  StyledEmptyCell,
   StyledLabel,
   StyledMessage,
-  StyledMonthCell,
-  StyledMonthsGrid,
-  StyledNavButton,
-  StyledNavButtons,
-  StyledPortalCalendar,
   StyledTrigger,
   StyledTriggerIcon,
   StyledTriggerText,
-  StyledWeekday,
-  StyledWeekdays,
-  StyledYearCell,
-  StyledYearsGrid,
 } from './styled'
-import { CalendarView, DatePickerPosition, DatePickerProps } from './types'
+import { DatePickerProps } from './types'
+import { Calendar, type CalendarProps, type DateRangeValue } from '../Calendar'
 import { HotkeyHint } from '../shared/hotkey'
-import { ChevronDown, ChevronLeft, ChevronRight } from '../../icons/Lucide'
-import { HotkeyLayer, newClassNameGetter, useHotkey } from '../../lib'
+import { PickerPopup, useMobilePicker } from '../shared/pickerPopup'
+import { ChevronDown } from '../../icons/Lucide'
+import { newClassNameGetter, useHotkey } from '../../lib'
 
 const css = newClassNameGetter('date-picker')
 
-const CALENDAR_GAP = 4
-const CALENDAR_MIN_HEIGHT = 300
+const RANGE_SEPARATOR = ' – '
 
-type PortalPosition = {
-  top: number
-  left: number
-}
+/** Props the picker consumes; everything else goes to the root element */
+const OWN_PROPS = new Set<string>([
+  'className',
+  'classnames',
+  'disabled',
+  'displayFormat',
+  'fullWidth',
+  'hotkey',
+  'hotkeyOptions',
+  'label',
+  'labels',
+  'locale',
+  'maxDate',
+  'message',
+  'minDate',
+  'mobile',
+  'mode',
+  'numberOfMonths',
+  'onChange',
+  'onClose',
+  'onOpen',
+  'onPreset',
+  'open',
+  'placeholder',
+  'portalRenderNode',
+  'presets',
+  'range',
+  'ref',
+  'size',
+  'value',
+  'variant',
+  'weekStartsOn',
+  'withTime',
+])
 
-export const DatePicker = ({
-  value,
-  onChange,
-  mode = 'date',
-  displayFormat,
-  placeholder,
-  locale = 'en',
-  weekStartsOn = 1,
-  minDate,
-  maxDate,
-  size = 'default',
-  variant = 'normal',
-  disabled = false,
-  fullWidth = false,
-  hotkey,
-  hotkeyOptions,
-  label,
-  message,
-  portalRenderNode,
-  open: controlledOpen,
-  onOpen,
-  onClose,
-  className,
-  classnames,
-  ref,
-  ...rest
-}: DatePickerProps) => {
-  const today = useMemo(() => new Date(), [])
+const omitPickerProps = (props: DatePickerProps) =>
+  Object.fromEntries(Object.entries(props).filter(([key]) => !OWN_PROPS.has(key)))
+
+/**
+ * A field-like button that opens a calendar: one date or a period, a day, a month or a
+ * year, in a popup under the field or a bottom sheet on phones.
+ */
+export const DatePicker = (props: DatePickerProps) => {
+  const {
+    className,
+    classnames,
+    disabled = false,
+    displayFormat,
+    fullWidth = false,
+    hotkey,
+    hotkeyOptions,
+    label,
+    labels,
+    locale = 'en',
+    maxDate,
+    message,
+    minDate,
+    mobile = 'auto',
+    mode = 'date',
+    numberOfMonths = 1,
+    onClose,
+    onOpen,
+    open: controlledOpen,
+    placeholder,
+    portalRenderNode,
+    ref,
+    size = 'default',
+    variant = 'normal',
+    weekStartsOn = 1,
+    withTime = false,
+  } = props
+  const rest = omitPickerProps(props)
+
   const [internalOpen, setInternalOpen] = useState(false)
-  const [portalPosition, setPortalPosition] = useState<PortalPosition>({ top: 0, left: 0 })
-  const [position, setPosition] = useState<DatePickerPosition>('bottom')
-  const [view, setView] = useState<CalendarView>(() => {
-    if (mode === 'year') return 'years'
-    if (mode === 'month') return 'months'
-    return 'days'
-  })
-
-  const [viewDate, setViewDate] = useState<Date>(() => value ?? today)
-  const [yearRangeStart, setYearRangeStart] = useState(() => {
-    const year = value?.getFullYear() ?? today.getFullYear()
-    return year - 6
-  })
-
+  const [keyboardOpened, setKeyboardOpened] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const calendarRef = useRef<HTMLDivElement>(null)
+  const presetPicked = useRef(false)
 
   const isControlled = controlledOpen !== undefined
   const open = isControlled ? controlledOpen : internalOpen
+  const isMobile = useMobilePicker(mobile)
+  const timeEnabled = withTime && mode === 'date'
 
-  const format = displayFormat ?? getDefaultDisplayFormat(mode)
-  const weekdays = useMemo(() => getWeekdayNames(locale, weekStartsOn), [locale, weekStartsOn])
-  const monthNames = useMemo(() => getShortMonthNames(locale), [locale])
-
-  const calendarDays = useMemo(
-    () => generateCalendarDays(viewDate.getFullYear(), viewDate.getMonth(), weekStartsOn),
-    [viewDate, weekStartsOn],
-  )
-
-  const yearRange = useMemo(() => generateYearRange(yearRangeStart + 6, 12), [yearRangeStart])
+  const format = displayFormat ?? `${getDefaultDisplayFormat(mode)}${timeEnabled ? ' 15:04' : ''}`
+  const blank = format.replace(/2006|06|January|Jan|01|02|15|04/g, '__')
 
   const displayValue = useMemo(() => {
-    if (!value) return null
-    return formatDateGo(value, format, locale)
-  }, [value, format, locale])
+    const show = (date: Date) => formatDateGo(date, format, locale)
+    if (!props.range) return props.value ? show(props.value) : null
+    const [start, end] = props.value
+    if (!start && !end) return null
+    return `${start ? show(start) : '…'}${RANGE_SEPARATOR}${end ? show(end) : '…'}`
+  }, [format, locale, props.range, props.value])
 
-  const placeholderText = placeholder ?? format.replace(/2006|06|January|Jan|01|02/g, '__')
+  const placeholderText =
+    placeholder ?? (props.range ? `${blank}${RANGE_SEPARATOR}${blank}` : blank)
 
-  const updatePosition = useCallback(() => {
-    if (!triggerRef.current) return
-
-    const triggerRect = triggerRef.current.getBoundingClientRect()
-    const calendarHeight = calendarRef.current?.offsetHeight ?? CALENDAR_MIN_HEIGHT
-
-    const spaceBelow = window.innerHeight - triggerRect.bottom - CALENDAR_GAP
-    const spaceAbove = triggerRect.top - CALENDAR_GAP
-
-    const newPosition: DatePickerPosition =
-      spaceBelow < calendarHeight && spaceAbove > spaceBelow ? 'top' : 'bottom'
-    setPosition(newPosition)
-
-    if (portalRenderNode) {
-      const top =
-        newPosition === 'bottom'
-          ? triggerRect.bottom + CALENDAR_GAP
-          : triggerRect.top - calendarHeight - CALENDAR_GAP
-
-      setPortalPosition({
-        top,
-        left: triggerRect.left,
-      })
-    }
-  }, [portalRenderNode])
-
-  const handleOpen = useCallback(() => {
-    if (disabled) return
-
-    if (isControlled) {
+  const handleOpen = useCallback(
+    (byKeyboard: boolean) => {
+      if (disabled) return
+      setKeyboardOpened(byKeyboard)
+      if (!isControlled) setInternalOpen(true)
       onOpen?.()
-    } else {
-      setInternalOpen(true)
-      onOpen?.()
-    }
-
-    // Reset view based on mode
-    if (mode === 'year') {
-      setView('years')
-    } else if (mode === 'month') {
-      setView('months')
-    } else {
-      setView('days')
-    }
-
-    // Reset view date to value or today
-    const newViewDate = value ?? today
-    setViewDate(newViewDate)
-    setYearRangeStart(newViewDate.getFullYear() - 6)
-  }, [disabled, isControlled, onOpen, mode, value, today])
+    },
+    [disabled, isControlled, onOpen],
+  )
 
   const handleClose = useCallback(() => {
-    if (isControlled) {
-      onClose?.()
-    } else {
-      setInternalOpen(false)
-      onClose?.()
-    }
+    if (!isControlled) setInternalOpen(false)
+    onClose?.()
   }, [isControlled, onClose])
 
   const hotkeyState = useHotkey(
     hotkey,
     () => {
       triggerRef.current?.focus()
-      if (!open) handleOpen()
+      if (!open) handleOpen(true)
     },
     {
       ...hotkeyOptions,
@@ -195,305 +146,80 @@ export const DatePicker = ({
     },
   )
 
-  const handleToggle = useCallback(() => {
-    if (open) {
-      handleClose()
-    } else {
-      handleOpen()
-    }
-  }, [open, handleClose, handleOpen])
+  const handleTriggerClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (open) handleClose()
+    // a click fired by Enter / Space has no pointer details
+    else handleOpen(event.detail === 0)
+  }
 
-  const handleSelectDay = useCallback(
-    (day: number) => {
-      const newDate = new Date(viewDate.getFullYear(), viewDate.getMonth(), day)
-      onChange?.(newDate)
-      handleClose()
-    },
-    [viewDate, onChange, handleClose],
-  )
-
-  const handleSelectMonth = useCallback(
-    (month: number) => {
-      if (mode === 'month') {
-        const newDate = new Date(viewDate.getFullYear(), month, 1)
-        onChange?.(newDate)
-        handleClose()
-      } else {
-        setViewDate(new Date(viewDate.getFullYear(), month, 1))
-        setView('days')
-      }
-    },
-    [mode, viewDate, onChange, handleClose],
-  )
-
-  const handleSelectYear = useCallback(
-    (year: number) => {
-      if (mode === 'year') {
-        const newDate = new Date(year, 0, 1)
-        onChange?.(newDate)
-        handleClose()
-      } else if (mode === 'month') {
-        setViewDate(new Date(year, viewDate.getMonth(), 1))
-        setView('months')
-      } else {
-        setViewDate(new Date(year, viewDate.getMonth(), 1))
-        setView('months')
-      }
-    },
-    [mode, viewDate, onChange, handleClose],
-  )
-
-  const handlePrevMonth = useCallback(() => {
-    setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))
-  }, [])
-
-  const handleNextMonth = useCallback(() => {
-    setViewDate((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))
-  }, [])
-
-  const handlePrevYear = useCallback(() => {
-    setViewDate((prev) => new Date(prev.getFullYear() - 1, prev.getMonth(), 1))
-  }, [])
-
-  const handleNextYear = useCallback(() => {
-    setViewDate((prev) => new Date(prev.getFullYear() + 1, prev.getMonth(), 1))
-  }, [])
-
-  const handlePrevYearRange = useCallback(() => {
-    setYearRangeStart((prev) => prev - 12)
-  }, [])
-
-  const handleNextYearRange = useCallback(() => {
-    setYearRangeStart((prev) => prev + 12)
-  }, [])
-
-  const handleTitleClick = useCallback(() => {
-    if (view === 'days') {
-      setView('months')
-    } else if (view === 'months') {
-      setView('years')
-    }
-  }, [view])
-
-  useLayoutEffect(() => {
-    if (open) {
-      updatePosition()
-    }
-  }, [open, updatePosition])
-
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Node
-      const isOutsideContainer = containerRef.current && !containerRef.current.contains(target)
-      const isOutsideCalendar = calendarRef.current && !calendarRef.current.contains(target)
-
-      if (portalRenderNode) {
-        if (isOutsideContainer && isOutsideCalendar) {
-          handleClose()
-        }
-      } else {
-        if (isOutsideContainer) {
-          handleClose()
-        }
-      }
-    }
-
-    const handleScroll = () => {
-      if (open && portalRenderNode) {
-        updatePosition()
-      }
-    }
-
-    const handleResize = () => {
-      if (open && portalRenderNode) {
-        updatePosition()
-      }
-    }
-
-    if (open) {
-      document.addEventListener('mousedown', handleClickOutside)
-
-      if (portalRenderNode) {
-        window.addEventListener('scroll', handleScroll, true)
-        window.addEventListener('resize', handleResize)
-      }
-    }
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-      window.removeEventListener('scroll', handleScroll, true)
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [open, handleClose, portalRenderNode, updatePosition])
-
-  const iconSize = DATE_PICKER_SIZE_PROPS[size].iconSize
-
-  const renderDaysView = () => (
-    <>
-      <StyledCalendarHeader className={css('header', classnames?.header)}>
-        <StyledCalendarTitle onClick={handleTitleClick} type="button">
-          {new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(viewDate)}
-        </StyledCalendarTitle>
-        <StyledNavButtons>
-          <StyledNavButton onClick={handlePrevMonth} type="button" aria-label="Previous month">
-            <ChevronLeft size={16} />
-          </StyledNavButton>
-          <StyledNavButton onClick={handleNextMonth} type="button" aria-label="Next month">
-            <ChevronRight size={16} />
-          </StyledNavButton>
-        </StyledNavButtons>
-      </StyledCalendarHeader>
-      <StyledWeekdays>
-        {weekdays.map((day, i) => (
-          <StyledWeekday key={i}>{day}</StyledWeekday>
-        ))}
-      </StyledWeekdays>
-      <StyledDaysGrid className={css('grid', classnames?.grid)}>
-        {calendarDays.map((day, i) =>
-          day === null ? (
-            <StyledEmptyCell key={i} />
-          ) : (
-            <StyledDayCell
-              key={i}
-              type="button"
-              className={css('cell', classnames?.cell)}
-              $selected={
-                value
-                  ? isSameDay(value, new Date(viewDate.getFullYear(), viewDate.getMonth(), day))
-                  : false
-              }
-              $today={isSameDay(today, new Date(viewDate.getFullYear(), viewDate.getMonth(), day))}
-              $disabled={isDayDisabled(
-                viewDate.getFullYear(),
-                viewDate.getMonth(),
-                day,
-                minDate,
-                maxDate,
-              )}
-              disabled={isDayDisabled(
-                viewDate.getFullYear(),
-                viewDate.getMonth(),
-                day,
-                minDate,
-                maxDate,
-              )}
-              onClick={() => handleSelectDay(day)}
-            >
-              {day}
-            </StyledDayCell>
-          ),
-        )}
-      </StyledDaysGrid>
-    </>
-  )
-
-  const renderMonthsView = () => (
-    <>
-      <StyledCalendarHeader className={css('header', classnames?.header)}>
-        <StyledCalendarTitle onClick={handleTitleClick} type="button">
-          {viewDate.getFullYear()}
-        </StyledCalendarTitle>
-        <StyledNavButtons>
-          <StyledNavButton onClick={handlePrevYear} type="button" aria-label="Previous year">
-            <ChevronLeft size={16} />
-          </StyledNavButton>
-          <StyledNavButton onClick={handleNextYear} type="button" aria-label="Next year">
-            <ChevronRight size={16} />
-          </StyledNavButton>
-        </StyledNavButtons>
-      </StyledCalendarHeader>
-      <StyledMonthsGrid className={css('grid', classnames?.grid)}>
-        {monthNames.map((month, i) => (
-          <StyledMonthCell
-            key={i}
-            type="button"
-            className={css('cell', classnames?.cell)}
-            $selected={value ? isSameMonth(value, new Date(viewDate.getFullYear(), i, 1)) : false}
-            $current={isSameMonth(today, new Date(viewDate.getFullYear(), i, 1))}
-            $disabled={isMonthDisabled(viewDate.getFullYear(), i, minDate, maxDate)}
-            disabled={isMonthDisabled(viewDate.getFullYear(), i, minDate, maxDate)}
-            onClick={() => handleSelectMonth(i)}
-          >
-            {month}
-          </StyledMonthCell>
-        ))}
-      </StyledMonthsGrid>
-    </>
-  )
-
-  const renderYearsView = () => (
-    <>
-      <StyledCalendarHeader className={css('header', classnames?.header)}>
-        <StyledCalendarTitle type="button" style={{ cursor: 'default' }}>
-          {yearRange[0]} - {yearRange[yearRange.length - 1]}
-        </StyledCalendarTitle>
-        <StyledNavButtons>
-          <StyledNavButton onClick={handlePrevYearRange} type="button" aria-label="Previous years">
-            <ChevronLeft size={16} />
-          </StyledNavButton>
-          <StyledNavButton onClick={handleNextYearRange} type="button" aria-label="Next years">
-            <ChevronRight size={16} />
-          </StyledNavButton>
-        </StyledNavButtons>
-      </StyledCalendarHeader>
-      <StyledYearsGrid className={css('grid', classnames?.grid)}>
-        {yearRange.map((year) => (
-          <StyledYearCell
-            key={year}
-            type="button"
-            className={css('cell', classnames?.cell)}
-            $selected={value ? isSameYear(value, new Date(year, 0, 1)) : false}
-            $current={today.getFullYear() === year}
-            $disabled={isYearDisabled(year, minDate, maxDate)}
-            disabled={isYearDisabled(year, minDate, maxDate)}
-            onClick={() => handleSelectYear(year)}
-          >
-            {year}
-          </StyledYearCell>
-        ))}
-      </StyledYearsGrid>
-    </>
-  )
-
-  const renderCalendarContent = () => {
-    switch (view) {
-      case 'days':
-        return renderDaysView()
-      case 'months':
-        return renderMonthsView()
-      case 'years':
-        return renderYearsView()
+  const handleTriggerKeyDown = (event: KeyboardEvent<HTMLButtonElement>) => {
+    if (event.key === 'ArrowDown' && !open) {
+      event.preventDefault()
+      handleOpen(true)
     }
   }
 
-  const calendar = portalRenderNode ? (
-    createPortal(
-      <StyledPortalCalendar
-        ref={calendarRef}
-        $open={open}
-        $position={position}
-        className={css('calendar', classnames?.calendar)}
-        style={{ top: portalPosition.top, left: portalPosition.left }}
-      >
-        {renderCalendarContent()}
-      </StyledPortalCalendar>,
-      portalRenderNode,
-    )
-  ) : (
-    <StyledCalendar
-      ref={calendarRef}
-      $open={open}
-      $position={position}
-      className={css('calendar', classnames?.calendar)}
-    >
-      {renderCalendarContent()}
-    </StyledCalendar>
-  )
+  /** Closes once the value is complete; a preset always closes */
+  const afterPick = (complete: boolean) => {
+    if (presetPicked.current || (complete && !timeEnabled)) handleClose()
+    presetPicked.current = false
+  }
+
+  const calendarProps = (fullWidthCalendar: boolean): CalendarProps => {
+    const shared = {
+      mode,
+      locale,
+      weekStartsOn,
+      minDate,
+      maxDate,
+      withTime: timeEnabled,
+      labels,
+      fullWidth: fullWidthCalendar,
+      numberOfMonths: fullWidthCalendar ? 1 : numberOfMonths,
+      autoFocus: keyboardOpened,
+      classnames: { header: classnames?.header, grid: classnames?.grid, cell: classnames?.cell },
+    }
+
+    if (props.range) {
+      return {
+        ...shared,
+        range: true,
+        value: props.value,
+        presets: props.presets,
+        onPreset: (preset) => {
+          presetPicked.current = true
+          props.onPreset?.(preset)
+        },
+        onChange: (next: DateRangeValue) => {
+          props.onChange(next)
+          afterPick(Boolean(next[0] && next[1]))
+        },
+      }
+    }
+
+    return {
+      ...shared,
+      value: props.value ?? null,
+      presets: props.presets,
+      onPreset: (preset) => {
+        presetPicked.current = true
+        props.onPreset?.(preset)
+      },
+      onChange: (next: Date) => {
+        props.onChange?.(next)
+        afterPick(true)
+      },
+    }
+  }
 
   return (
     <StyledContainer
       {...rest}
-      ref={ref ?? containerRef}
+      ref={(node) => {
+        containerRef.current = node
+        if (typeof ref === 'function') ref(node)
+        else if (ref) ref.current = node
+      }}
       $fullWidth={fullWidth}
       className={css('container', className)}
     >
@@ -501,25 +227,41 @@ export const DatePicker = ({
       <StyledTrigger
         ref={triggerRef}
         type="button"
-        onClick={handleToggle}
+        onClick={handleTriggerClick}
+        onKeyDown={handleTriggerKeyDown}
         disabled={disabled}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        aria-label={label ? [label, displayValue].filter(Boolean).join(', ') : undefined}
+        aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
         $size={size}
         $variant={variant}
         $disabled={disabled}
         $open={open}
-        $hasValue={!!displayValue}
-        aria-keyshortcuts={hotkeyState.ariaKeyShortcuts}
+        $hasValue={Boolean(displayValue)}
         className={css('trigger', classnames?.trigger)}
       >
         <StyledTriggerText>{displayValue ?? placeholderText}</StyledTriggerText>
         <HotkeyHint hotkey={hotkeyState} size={size} reveal="field" />
         <StyledTriggerIcon $open={open}>
-          <ChevronDown size={iconSize} />
+          <ChevronDown size={size === 'compact' ? 16 : 20} />
         </StyledTriggerIcon>
       </StyledTrigger>
-      <HotkeyLayer active={open} onEscape={handleClose}>
-        {calendar}
-      </HotkeyLayer>
+
+      <PickerPopup
+        open={open}
+        mobile={isMobile}
+        anchorRef={containerRef}
+        returnFocusRef={triggerRef}
+        onClose={handleClose}
+        title={label ?? labels?.sheetTitle ?? 'Select date'}
+        closeLabel={labels?.close}
+        portalRenderNode={portalRenderNode}
+        className={css('calendar', classnames?.calendar)}
+      >
+        {(fullWidthCalendar) => <Calendar {...calendarProps(fullWidthCalendar)} />}
+      </PickerPopup>
+
       {message && <StyledMessage variant={variant}>{message}</StyledMessage>}
     </StyledContainer>
   )

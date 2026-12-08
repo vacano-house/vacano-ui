@@ -137,6 +137,7 @@ No code changes are required; review screenshots of forms.
 
 ## Related
 
+- [What's new in 2.1](/guide/whats-new-2-1) - Calendar, DateInput, BottomSheet and the rebuilt DatePicker
 - [Hotkeys](/lib/hotkeys) - Hotkey system reference
 - [Installation](/guide/installation) - Peer dependencies
 - [Validation](/lib/validation) - `@vacano/ui/validation`

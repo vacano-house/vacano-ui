@@ -24,10 +24,12 @@ Components for user input and form controls.
 |-----------|-------------|
 | [Autocomplete](/components/autocomplete) | Async search input with suggestions (typeahead, combobox) |
 | [Button](/components/button) | Clickable button with variants, icons, keyboard bindings, and loading state |
+| [Calendar](/components/calendar) | Inline calendar grid: one date or a period, day / month / year, presets, time |
 | [Checkbox](/components/checkbox) | Checkbox input with label and indeterminate state |
 | [CheckboxCard](/components/checkbox-card) | Card-style checkbox with description |
 | [CheckboxGroup](/components/checkbox-group) | Group of checkboxes with shared state |
-| [DatePicker](/components/date-picker) | Date, month, or year selection with calendar dropdown |
+| [DateInput](/components/date-input) | Typed date field (`dd.mm.yyyy`) with a calendar popup; single date or period, optional time |
+| [DatePicker](/components/date-picker) | Date, month, year or period selection with a calendar popup (bottom sheet on phones) |
 | [FileUpload](/components/file-upload) | Drag-and-drop file upload with progress tracking |
 | [Input](/components/input) | Single-line text input with label and validation |
 | [MultiSelect](/components/multi-select) | Multiple selection with modal picker |
@@ -72,6 +74,7 @@ Components for user notifications, confirmations, and loading states.
 | Component | Description |
 |-----------|-------------|
 | [Alert](/components/alert) | Inline alert block with icon, title, description, and variant colors |
+| [BottomSheet](/components/bottom-sheet) | Swipeable modal sheet from the bottom edge (mobile menus, filters, forms) |
 | [Confirmation](/components/confirmation) | Yes/no confirmation dialog for destructive actions |
 | [Drawer](/components/drawer) | Slide-out side panel (left, right, top, bottom) |
 | [EmptyState](/components/empty-state) | Empty view with icon, title, description, and actions |
@@ -109,7 +112,7 @@ Components for navigation and flow.
 
 ## Form Wrappers (react-hook-form)
 
-17 `Form*` components for [react-hook-form](https://react-hook-form.com/) integration. Each wrapper binds a Vacano UI component to a form field, automatically handling value binding, validation errors, and error display.
+18 `Form*` components for [react-hook-form](https://react-hook-form.com/) integration. Each wrapper binds a Vacano UI component to a form field, automatically handling value binding, validation errors, and error display.
 
 | Wrapper | Base Component |
 |---------|---------------|
@@ -118,6 +121,7 @@ Components for navigation and flow.
 | [FormSelect](/components/form-wrappers) | Select |
 | [FormAutocomplete](/components/form-wrappers) | Autocomplete |
 | [FormDatePicker](/components/form-wrappers) | DatePicker |
+| [FormDateInput](/components/form-wrappers) | DateInput |
 | [FormMultiSelect](/components/form-wrappers) | MultiSelect |
 | [FormOtpCode](/components/form-wrappers) | OtpCode |
 | [FormTags](/components/form-wrappers) | Tags |
@@ -173,7 +177,9 @@ Helper components for forms, keyboard shortcuts, and styling.
 | Multiple from few options (visible) | [CheckboxGroup](/components/checkbox-group) |
 | Rich option cards (single) | [RadioCard](/components/radio-card) |
 | Rich option cards (multiple) | [CheckboxCard](/components/checkbox-card) or [ToggleCard](/components/toggle-card) |
-| Date / month / year | [DatePicker](/components/date-picker) |
+| Date / month / year / period, picked | [DatePicker](/components/date-picker) |
+| Date / period, typed or picked | [DateInput](/components/date-input) |
+| Always-visible calendar on the page | [Calendar](/components/calendar) |
 
 ### Data Display
 
@@ -195,6 +201,7 @@ Helper components for forms, keyboard shortcuts, and styling.
 |------|-----------|
 | Form or content overlay | [Modal](/components/modal) |
 | Side panel for details | [Drawer](/components/drawer) |
+| Sheet from the bottom edge (phones) | [BottomSheet](/components/bottom-sheet) |
 | Simple yes/no confirmation | [Confirmation](/components/confirmation) |
 | Custom popup menu | [Dropdown](/components/dropdown) |
 | Hover information | [Tooltip](/components/tooltip) |

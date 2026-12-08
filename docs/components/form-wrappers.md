@@ -26,7 +26,7 @@ pnpm add react-hook-form @hookform/resolvers yup
 import { FormInput, FormSelect, FormCheckbox } from '@vacano/ui/form'
 ```
 
-All 17 form wrappers are exported from the `@vacano/ui/form` entry point.
+All 18 form wrappers are exported from the `@vacano/ui/form` entry point.
 
 ## Quick Example
 
@@ -115,6 +115,7 @@ These wrappers automatically display error messages via the `message` prop.
 | `FormSelect` | [Select](/components/select) | `value`, `onChange` | `FormSelectProps<T>` |
 | `FormAutocomplete` | [Autocomplete](/components/autocomplete) | `value`, `onChange` | `FormAutocompleteProps<T>` |
 | `FormDatePicker` | [DatePicker](/components/date-picker) | `value`, `onChange` | `FormDatePickerProps<T>` |
+| `FormDateInput` | [DateInput](/components/date-input) | `value`, `onChange` | `FormDateInputProps<T>` |
 | `FormMultiSelect` | [MultiSelect](/components/multi-select) | `value`, `onChange` | `FormMultiSelectProps<T>` |
 | `FormOtpCode` | [OtpCode](/components/otp-code) | `value`, `onChange` | `FormOtpCodeProps<T>` |
 | `FormTags` | [Tags](/components/tags) | `value`, `onChange` | `FormTagsProps<T>` |
@@ -149,6 +150,24 @@ These wrappers compare `field.value === value` to determine checked state. You m
 | `FormRadio` | [Radio](/components/radio) | `checked`, `onChange` | `FormRadioProps<T>` |
 | `FormRadioCard` | [RadioCard](/components/radio-card) | `checked`, `onChange` | `FormRadioCardProps<T>` |
 
+### Date Fields: one date or a period
+
+`FormDatePicker` and `FormDateInput` accept every prop of their base component except `value` / `onChange`, including `range`, `mode`, `withTime`, `presets`, `minDate` / `maxDate`.
+
+| Form value | Without `range` | With `range` |
+|------------|-----------------|--------------|
+| Type of the field | `Date \| null` | `DateRangeValue` = `[Date \| null, Date \| null]` |
+| Empty field (`undefined` in the form) is passed as | `null` | `[null, null]` |
+| What is written to the form | What the base `onChange` passes: the picked or typed date (`FormDateInput` writes `null` when the text is emptied) | What the base `onChange` passes, e.g. `[start, null]` after the first pick, then `[start, end]` |
+
+Differences between the two:
+
+| | `FormDatePicker` | `FormDateInput` |
+|-|------------------|-----------------|
+| On a validation error | `variant="error"` and the error text as `message` | Same |
+| Without an error | Your `variant` and `message` are shown | Same |
+| Field `ref`, `name`, `onBlur` | Not bound (focusing the field on error and the touched state do not work) | Bound to the `<input>`; your `onBlur` still runs |
+
 ## Type Definitions
 
 All form wrapper types follow the same pattern:
@@ -170,6 +189,18 @@ type FormCheckboxProps<T extends FieldValues> = Omit<CheckboxProps, 'checked' | 
 
 // Extended wrappers (e.g., FormInput -- includes all base props)
 type FormInputProps<T extends FieldValues> = InputProps & {
+  name: FieldPath<T>
+  control: Control<T>
+}
+
+// Date wrappers (FormDatePicker, FormDateInput): the base props are a union discriminated by
+// `range`, so `Omit` is applied to each member and `range` keeps selecting the value type
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never
+
+type FormDateInputProps<T extends FieldValues> = DistributiveOmit<
+  DateInputProps,
+  'value' | 'onChange'
+> & {
   name: FieldPath<T>
   control: Control<T>
 }
@@ -321,6 +352,52 @@ const PlanCardForm = () => {
 }
 ```
 
+### Dates and Periods
+
+```tsx
+import { useForm } from 'react-hook-form'
+import { Button, type CalendarPreset, type DateRangeValue } from '@vacano/ui'
+import { FormDateInput, FormDatePicker } from '@vacano/ui/form'
+
+type ReportValues = {
+  tradeDate: Date | null
+  period: DateRangeValue
+  month: Date | null
+}
+
+const addDays = (date: Date, days: number) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
+
+const PRESETS: CalendarPreset<DateRangeValue>[] = [
+  { key: 'last-7', label: 'Last 7 days', getValue: (today) => [addDays(today, -6), today] },
+  { key: 'last-30', label: 'Last 30 days', getValue: (today) => [addDays(today, -29), today] },
+]
+
+const ReportForm = () => {
+  const { control, handleSubmit } = useForm<ReportValues>({
+    defaultValues: { tradeDate: null, period: [null, null], month: null },
+  })
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)}>
+      <FormDateInput control={control} name="tradeDate" label="Trade date" maxDate={new Date()} />
+      <FormDateInput
+        control={control}
+        name="period"
+        label="Statement period"
+        range
+        numberOfMonths={2}
+        presets={PRESETS}
+      />
+      <FormDatePicker control={control} name="month" label="Report month" mode="month" />
+      <Button type="submit">Build report</Button>
+    </form>
+  )
+}
+```
+
+With a resolver, check for the empty values: `null` for a date, `[null, null]` (or a `null` end) for a period.
+
 ### Multi-Value Fields
 
 ```tsx
@@ -392,3 +469,5 @@ Form wrappers work with any resolver supported by react-hook-form:
 - [FieldRow](/components/field-row) - Horizontal field alignment
 - [FieldLabel](/components/field-label) - Standalone form label
 - [FieldMessage](/components/field-message) - Validation message
+- [DateInput](/components/date-input) - Base of `FormDateInput`
+- [DatePicker](/components/date-picker) - Base of `FormDatePicker`

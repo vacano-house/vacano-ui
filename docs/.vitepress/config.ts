@@ -22,6 +22,7 @@ export default defineConfig({
           items: [
             { text: 'Getting Started', link: '/guide/getting-started' },
             { text: 'Installation', link: '/guide/installation' },
+            { text: "What's new in 2.1", link: '/guide/whats-new-2-1' },
             { text: 'Migrating to 2.0', link: '/guide/migration-v2' },
             { text: 'MCP Server', link: '/guide/mcp' },
           ],
@@ -40,9 +41,11 @@ export default defineConfig({
           items: [
             { text: 'Autocomplete', link: '/components/autocomplete' },
             { text: 'Button', link: '/components/button' },
+            { text: 'Calendar', link: '/components/calendar' },
             { text: 'Checkbox', link: '/components/checkbox' },
             { text: 'CheckboxCard', link: '/components/checkbox-card' },
             { text: 'CheckboxGroup', link: '/components/checkbox-group' },
+            { text: 'DateInput', link: '/components/date-input' },
             { text: 'DatePicker', link: '/components/date-picker' },
             { text: 'FileUpload', link: '/components/file-upload' },
             { text: 'Input', link: '/components/input' },
@@ -93,6 +96,7 @@ export default defineConfig({
             { text: 'Modal', link: '/components/modal' },
             { text: 'NotifyConfirmation', link: '/components/notify-confirmation' },
             { text: 'Drawer', link: '/components/drawer' },
+            { text: 'BottomSheet', link: '/components/bottom-sheet' },
             { text: 'Notification', link: '/components/notification' },
             { text: 'PendingScreen', link: '/components/pending-screen' },
             { text: 'SaveProgress', link: '/components/save-progress' },

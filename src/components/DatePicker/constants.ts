@@ -22,7 +22,3 @@ export const DATE_PICKER_SIZE_PROPS: Record<
     iconSize: 20,
   },
 }
-
-export const CALENDAR_CELL_SIZE = 36
-export const CALENDAR_GAP = 2
-export const CALENDAR_PADDING = 12

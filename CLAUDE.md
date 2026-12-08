@@ -65,13 +65,13 @@ type ButtonProps = VacanoComponentProps<HTMLButtonElement, ButtonClassNames> &
 
 **Ref handling** — components accept `ref` via props (React 19 style), forward with `useImperativeHandle`.
 
-**Portal components** (Select, Modal, Drawer, Tooltip) — use `createPortal()` to `document.body`, accept optional `portalRenderNode` prop.
+**Portal components** (Select, Modal, Drawer, BottomSheet, Tooltip, DatePicker / DateInput popups) — use `createPortal()` to `document.body`, accept optional `portalRenderNode` prop.
 
 ### Form wrappers (`src/form/`)
 
-17 `Form*` components provide react-hook-form integration via `Controller`. Each wraps a base component, adding `name: FieldPath<T>` and `control: Control<T>` props while omitting the base's controlled value/onChange props.
+18 `Form*` components provide react-hook-form integration via `Controller`. Each wraps a base component, adding `name: FieldPath<T>` and `control: Control<T>` props while omitting the base's controlled value/onChange props.
 
-- **Text fields** (FormInput, FormSelect, FormAutocomplete, FormDatePicker, FormMultiSelect, FormOtpCode, FormTags, FormTextarea): auto-display `message` from validation errors
+- **Text fields** (FormInput, FormSelect, FormAutocomplete, FormDateInput, FormDatePicker, FormMultiSelect, FormOtpCode, FormTags, FormTextarea): auto-display `message` from validation errors
 - **Boolean controls** (FormCheckbox, FormCheckboxCard, FormToggle, FormToggleCard): set `variant` to `'error'` on validation error, use `field.value ?? false`
 - **Group controls** (FormCheckboxGroup, FormRadioGroup, FormToggleGroup): set `variant` on error, use `field.value ?? []` (or `?? null` for RadioGroup)
 - **Radio controls** (FormRadio, FormRadioCard): use `checked={field.value === value}` pattern

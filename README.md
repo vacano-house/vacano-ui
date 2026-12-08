@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.0-blue" />
+  <img src="https://img.shields.io/badge/version-2.1.0-blue" />
   <a href="https://www.npmjs.com/package/@vacano/ui"><img src="https://img.shields.io/npm/v/@vacano/ui" alt="npm version" /></a>
   <a href="https://github.com/vacano-house/vacano-ui/blob/master/LICENSE.md"><img src="https://img.shields.io/npm/l/@vacano/ui" alt="license" /></a>
 </p>
@@ -36,7 +36,7 @@ pnpm add @vacano/ui @emotion/react @emotion/styled
 
 Optional peers: `react-hook-form` for `@vacano/ui/form`, `yup` for `@vacano/ui/validation`.
 
-Upgrading from 1.x? See the [migration guide](https://ui.vacano.io/guide/migration-v2).
+Upgrading from 1.x? See the [migration guide](https://ui.vacano.io/guide/migration-v2). New in 2.1: [Calendar, DateInput, BottomSheet](https://ui.vacano.io/guide/whats-new-2-1).
 
 ## Quick Start
 
@@ -84,16 +84,16 @@ import { HotkeysProvider } from '@vacano/ui/lib'
 ## Components
 
 ### Form
-Autocomplete, Button, Checkbox, CheckboxCard, CheckboxGroup, DatePicker, FileUpload, Input, MultiSelect, OtpCode, Radio, RadioCard, RadioGroup, Select, Tags, Textarea, Toggle, ToggleCard, ToggleGroup
+Autocomplete, Button, Calendar, Checkbox, CheckboxCard, CheckboxGroup, DateInput, DatePicker, FileUpload, Input, MultiSelect, OtpCode, Radio, RadioCard, RadioGroup, Select, Tags, Textarea, Toggle, ToggleCard, ToggleGroup
 
 ### Form Wrappers
-17 `Form*` components for react-hook-form (`@vacano/ui/form`): FormInput, FormSelect, FormCheckbox, …
+18 `Form*` components for react-hook-form (`@vacano/ui/form`): FormInput, FormSelect, FormCheckbox, …
 
 ### Data Display
 Avatar, AvatarGroup, Badge, Card, Chip, DateRange, Hashtag, Heading, Overline, Progress, Skeleton, StepLog, Stat, Tabs, Timeline, User
 
 ### Feedback
-Alert, EmptyState, Confirmation, Modal, NotifyConfirmation, Drawer, Notification, PendingScreen, SaveProgress, Spinner, Toastr, Tooltip
+Alert, EmptyState, Confirmation, Modal, NotifyConfirmation, Drawer, BottomSheet, Notification, PendingScreen, SaveProgress, Spinner, Toastr, Tooltip
 
 ### Layout
 Container, Divider, ShellScreen, Panel

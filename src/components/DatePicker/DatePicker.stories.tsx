@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { DatePicker } from './DatePicker'
 import { DatePickerProps } from './types'
+import type { CalendarPreset, DateRangeValue } from '../Calendar'
 import { Card } from '../Card'
 import { FieldRow } from '../FieldRow'
 
@@ -40,10 +41,34 @@ const meta: Meta<typeof DatePicker> = {
 export default meta
 type Story = StoryObj<typeof DatePicker>
 
-const InteractiveDatePicker = (props: DatePickerProps) => {
+type SingleDatePickerProps = Extract<DatePickerProps, { range?: false }>
+
+const InteractiveDatePicker = (props: Partial<SingleDatePickerProps>) => {
   const [value, setValue] = useState<Date | null>(props.value ?? null)
-  return <DatePicker {...props} value={value} onChange={setValue} />
+  return <DatePicker {...props} range={false} value={value} onChange={setValue} />
 }
+
+const RangeDatePicker = (props: Partial<Extract<DatePickerProps, { range: true }>>) => {
+  const [value, setValue] = useState<DateRangeValue>(props.value ?? [null, null])
+  return <DatePicker {...props} range value={value} onChange={setValue} />
+}
+
+const addDays = (date: Date, days: number) =>
+  new Date(date.getFullYear(), date.getMonth(), date.getDate() + days)
+
+const RANGE_PRESETS: CalendarPreset<DateRangeValue>[] = [
+  { key: 'today', label: 'Today', getValue: (today) => [today, today] },
+  { key: 'last-7', label: 'Last 7 days', getValue: (today) => [addDays(today, -6), today] },
+  { key: 'last-30', label: 'Last 30 days', getValue: (today) => [addDays(today, -29), today] },
+  {
+    key: 'last-month',
+    label: 'Last month',
+    getValue: (today) => [
+      new Date(today.getFullYear(), today.getMonth() - 1, 1),
+      new Date(today.getFullYear(), today.getMonth(), 0),
+    ],
+  },
+]
 
 const InsideOverflowHiddenDemo = () => {
   const [portalNode, setPortalNode] = useState<HTMLDivElement | null>(null)
@@ -120,7 +145,7 @@ const PortalInCardDemo = () => {
 }
 
 export const Playground: Story = {
-  render: (args: DatePickerProps) => <InteractiveDatePicker {...args} />,
+  render: (args) => <InteractiveDatePicker {...(args as Partial<SingleDatePickerProps>)} />,
   args: {
     placeholder: 'Select date',
     mode: 'date',
@@ -479,6 +504,64 @@ export const Message: Story = {
           message="Date is required"
         />
       </div>
+    </div>
+  ),
+}
+
+export const Range: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
+      <RangeDatePicker label="Statement period" numberOfMonths={2} fullWidth />
+      <RangeDatePicker label="Months" mode="month" fullWidth />
+    </div>
+  ),
+}
+
+export const ThreeMonths: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <RangeDatePicker label="Trip" numberOfMonths={3} fullWidth />
+    </div>
+  ),
+}
+
+export const WithPresets: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ maxWidth: 360 }}>
+      <RangeDatePicker
+        label="Statement period"
+        numberOfMonths={2}
+        presets={RANGE_PRESETS}
+        fullWidth
+      />
+    </div>
+  ),
+}
+
+export const WithTime: Story = {
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
+      <InteractiveDatePicker label="Meeting" withTime fullWidth />
+      <RangeDatePicker label="Maintenance window" withTime numberOfMonths={2} fullWidth />
+    </div>
+  ),
+}
+
+export const MobileBottomSheet: Story = {
+  name: 'Mobile: bottom sheet',
+  parameters: { layout: 'padded' },
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, maxWidth: 360 }}>
+      <div style={{ fontSize: 12, color: '#666' }}>
+        <code>mobile</code> forces the bottom sheet; with the default <code>{"'auto'"}</code> it
+        opens at 767px and narrower.
+      </div>
+      <InteractiveDatePicker label="Trade date" mobile fullWidth />
+      <RangeDatePicker label="Period" mobile presets={RANGE_PRESETS} fullWidth />
     </div>
   ),
 }
